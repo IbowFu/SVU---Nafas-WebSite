@@ -1,0 +1,148 @@
+@page
+@model IndexModel
+@{
+    ViewData["Page"] = "home";
+    var test = Model.Info?.Test;
+}
+
+<section class="hero" data-hero>
+    <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+    <div class="hero-fallback" aria-hidden="true"><partial name="_Logo" /></div>
+
+    <div class="container hero-inner">
+        <p class="eyebrow hero-reveal">@L["hero_eyebrow"]</p>
+        @* Words are split on the server (whole words only: Arabic letters must stay joined) and animated by CSS,
+       so the headline paints immediately and never waits for JavaScript. *@
+        <h1 class="hero-title words-css" aria-label="@L["hero_title"]">
+            @foreach (var word in L["hero_title"].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                <span class="w" aria-hidden="true"><span class="wi">@word</span></span>@(" ")
+            }
+        </h1>
+        <p class="hero-lead hero-reveal">@L["hero_lead"]</p>
+        <div class="hero-actions hero-reveal">
+            <a class="btn btn-primary btn-lg" data-magnetic asp-page="/Analyze">@L["hero_cta"]</a>
+            <a class="btn btn-ghost btn-lg" href="#how">@L["hero_secondary"]</a>
+        </div>
+        <p class="hero-note hero-reveal">@L["disclaimer"]</p>
+    </div>
+
+    <a class="scroll-hint" href="#how" aria-label="@L["hero_secondary"]"><span></span></a>
+</section>
+
+<section class="section" id="how">
+    <div class="container">
+        <header class="section-head">
+            <p class="eyebrow" data-reveal>@L["how_eyebrow"]</p>
+            <h2 data-reveal-words>@L["how_title"]</h2>
+        </header>
+        <ol class="steps">
+            <li class="step glass" data-reveal>
+                <span class="step-no mono" aria-hidden="true">01</span>
+                <h3>@L["how_1_title"]</h3>
+                <p>@L["how_1_text"]</p>
+            </li>
+            <li class="step glass" data-reveal>
+                <span class="step-no mono" aria-hidden="true">02</span>
+                <h3>@L["how_2_title"]</h3>
+                <p>@L["how_2_text"]</p>
+            </li>
+            <li class="step glass" data-reveal>
+                <span class="step-no mono" aria-hidden="true">03</span>
+                <h3>@L["how_3_title"]</h3>
+                <p>@L["how_3_text"]</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="section section-explain">
+    <div class="container split">
+        <div class="split-text">
+            <p class="eyebrow" data-reveal>@L["explain_eyebrow"]</p>
+            <h2 data-reveal-words>@L["explain_title"]</h2>
+            <p data-reveal>@L["explain_text"]</p>
+            <ul class="checks" data-reveal>
+                <li>@L["explain_point_1"]</li>
+                <li>@L["explain_point_2"]</li>
+                <li>@L["explain_point_3"]</li>
+            </ul>
+        </div>
+        <figure class="demo-panel" data-reveal aria-label="@L["explain_figure_alt"]">
+            <div class="demo-lights" aria-hidden="true">
+                <img class="logo-mark" src="~/img/logo/nafas-mark-dark.svg" width="316" height="238" alt="" decoding="async" />
+                <span class="demo-heat demo-heat-a"></span>
+                <span class="demo-heat demo-heat-b"></span>
+                <span class="demo-scan"></span>
+            </div>
+            <figcaption>@L["explain_figure_caption"]</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <header class="section-head">
+            <p class="eyebrow" data-reveal>@L["values_eyebrow"]</p>
+            <h2 data-reveal-words>@L["values_title"]</h2>
+        </header>
+        <div class="cards-3">
+            <article class="card glass" data-reveal>
+                <h3>@L["value_1_title"]</h3>
+                <p>@L["value_1_text"]</p>
+            </article>
+            <article class="card glass" data-reveal>
+                <h3>@L["value_2_title"]</h3>
+                <p>@L["value_2_text"]</p>
+            </article>
+            <article class="card glass" data-reveal>
+                <h3>@L["value_3_title"]</h3>
+                <p>@L["value_3_text"]</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@if (test is not null)
+{
+    <section class="section section-stats" aria-labelledby="stats-title">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow" data-reveal>@L["stats_eyebrow"]</p>
+                <h2 id="stats-title" data-reveal-words>@L["stats_title"]</h2>
+            </header>
+            <dl class="stat-row">
+                <div class="stat" data-reveal>
+                    <dt>@L["metric_recall"]</dt>
+                    <dd><span class="mono" data-count="@UiFormat.Percent(test.Recall)" data-decimals="1">@UiFormat.Percent(test.Recall)</span><small>%</small></dd>
+                </div>
+                <div class="stat" data-reveal>
+                    <dt>@L["metric_specificity"]</dt>
+                    <dd><span class="mono" data-count="@UiFormat.Percent(test.Specificity)" data-decimals="1">@UiFormat.Percent(test.Specificity)</span><small>%</small></dd>
+                </div>
+                <div class="stat" data-reveal>
+                    <dt>@L["metric_auc"]</dt>
+                    <dd><span class="mono" data-count="@UiFormat.Fixed(test.RocAuc, 3)" data-decimals="3">@UiFormat.Fixed(test.RocAuc, 3)</span></dd>
+                </div>
+                <div class="stat" data-reveal>
+                    <dt>@L["metric_accuracy"]</dt>
+                    <dd><span class="mono" data-count="@UiFormat.Percent(test.Accuracy)" data-decimals="1">@UiFormat.Percent(test.Accuracy)</span><small>%</small></dd>
+                </div>
+            </dl>
+            <p class="stats-note" data-reveal>@L["stats_note", UiFormat.Number(test.SampleCount)]</p>
+        </div>
+    </section>
+}
+
+<section class="section section-cta">
+    <div class="container cta-inner">
+        <h2 data-reveal-words>@L["cta_title"]</h2>
+        <p data-reveal>@L["cta_text"]</p>
+        <a class="btn btn-primary btn-lg" data-magnetic data-reveal asp-page="/Analyze">@L["hero_cta"]</a>
+        <partial name="_Disclaimer" />
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/home.js" asp-append-version="true"></script>
+}

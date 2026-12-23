@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nafas.Domain\Nafas.Domain.csproj" />
+    <!-- Options / Logging / DI abstractions come from the shared framework (no NuGet needed) -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

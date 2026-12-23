@@ -1,0 +1,97 @@
+@page
+@using Nafas.Domain.Constants
+@model Nafas.Web.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = L["admin_title"].Value;
+    ViewData["Page"] = "admin";
+    var s = Model.Stats;
+}
+
+<section class="page-head container">
+    <p class="eyebrow">@L["admin_eyebrow"]</p>
+    <h1>@L["admin_title"]</h1>
+    <p class="lead">@L["admin_lead"]</p>
+</section>
+
+<section class="container admin">
+    @if (Model.Flash is not null)
+    {
+        <p class="notice notice-ok" role="status">@Model.Flash</p>
+    }
+    @if (Model.FlashError is not null)
+    {
+        <p class="form-error" role="alert">@Model.FlashError</p>
+    }
+
+    <dl class="stat-row stat-row-compact">
+        <div class="stat glass"><dt>@L["admin_total"]</dt><dd class="mono">@UiFormat.Number(s.TotalAnalyses)</dd></div>
+        <div class="stat glass"><dt>@L["admin_pneumonia"]</dt><dd class="mono">@UiFormat.Number(s.Pneumonia)</dd></div>
+        <div class="stat glass"><dt>@L["admin_normal"]</dt><dd class="mono">@UiFormat.Number(s.Normal)</dd></div>
+        <div class="stat glass"><dt>@L["admin_active"]</dt><dd class="mono">@UiFormat.Number(s.ActiveUsersLast30Days)</dd></div>
+    </dl>
+
+    <div class="chart-card glass chart-wide" data-chart-bars data-series="@Model.DailyJson">
+        <h2 class="card-title">@L["history_chart_30d"]</h2>
+        <div class="chart-body"></div>
+    </div>
+
+    <p class="privacy-note">@L["admin_privacy_note"]</p>
+
+    <h2 class="section-sub">@L["admin_users"]</h2>
+    <ul class="role-counts">
+        @foreach (var kv in Model.RoleCounts)
+        {
+            <li><span class="chip-static">@L[$"role_{kv.Key.ToLowerInvariant()}"]</span> <span class="mono">@kv.Value</span></li>
+        }
+    </ul>
+
+    <div class="table-wrap glass" tabindex="0" role="region" aria-label="@L["admin_users"]">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">@L["field_name"]</th>
+                    <th scope="col">@L["field_email"]</th>
+                    <th scope="col">@L["field_role"]</th>
+                    <th scope="col">@L["admin_analyses"]</th>
+                    <th scope="col">@L["admin_status"]</th>
+                    <th scope="col"><span class="visually-hidden">@L["admin_actions"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model.Users)
+                {
+                    <tr>
+                        <td>@u.DisplayName</td>
+                        <td class="mono" dir="ltr">@u.Email</td>
+                        <td>
+                            <form method="post" asp-page-handler="SetRole" class="role-form">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <label class="visually-hidden" for="role-@u.Id">@L["field_role"]</label>
+                                <select id="role-@u.Id" name="role" data-autosubmit>
+                                    @foreach (var role in AppRoles.All)
+                                    {
+                                        <option value="@role" selected="@(role == u.Role)">@L[$"role_{role.ToLowerInvariant()}"]</option>
+                                    }
+                                </select>
+                                <noscript><button type="submit" class="btn btn-ghost btn-sm">@L["admin_save"]</button></noscript>
+                            </form>
+                        </td>
+                        <td class="mono">@u.AnalysisCount</td>
+                        <td><span class="badge @(u.IsLocked ? "badge-coral" : "badge-teal")">@(u.IsLocked ? L["admin_locked"] : L["admin_active_user"])</span></td>
+                        <td>
+                            <form method="post" asp-page-handler="ToggleLock">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <input type="hidden" name="locked" value="@((!u.IsLocked).ToString().ToLowerInvariant())" />
+                                <button type="submit" class="btn btn-ghost btn-sm">@(u.IsLocked ? L["admin_unlock"] : L["admin_lock"])</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/admin.js" asp-append-version="true"></script>
+}

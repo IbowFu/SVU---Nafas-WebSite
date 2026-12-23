@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Secrets / local state
+.env
+web-app/Nafas.Web/App_Data/
+# Model artifacts are large and produced by training
+ml/artifacts/
+*.keras
+# Node (only used to rebuild the two vendor bundles)
+node_modules/
+
+# Lesion localization / deployment (upgrade pack)
+*.onnx
+.env.local
+ai-service/models/
+ml/dataset/

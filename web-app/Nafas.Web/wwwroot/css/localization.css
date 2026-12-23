@@ -1,0 +1,44 @@
+/* Lesion-localization viewer (frontend_widget/localization_overlay.css from the upgrade pack, recoloured with the site's
+   design tokens so it follows the dark/light theme) + the "detected foci" card. Loaded only on /Result for new records. */
+
+.nafas-widget { inline-size: 100%; font: inherit; line-height: 1.6; }
+.nafas-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 0 0.7rem; }
+.nafas-controls button {
+  background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 999px;
+  font: inherit; font-size: var(--step--1); font-weight: 600; padding: 0.4rem 1rem; cursor: pointer; min-block-size: 2.25rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.nafas-controls button:hover:not(:disabled) { border-color: var(--teal); background: var(--surface-strong); }
+.nafas-controls button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.nafas-controls button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.nafas-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.nafas-frame { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-sm); background: #000; }
+.nafas-frame > img:first-child { display: block; position: static; inline-size: 100%; margin: 0; padding: 0; border: 0; object-position: center; }
+.nafas-frame > svg, .nafas-frame > img:nth-child(3) {
+  position: absolute; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; object-fit: fill; pointer-events: none;
+}
+.nafas-frame rect { fill: rgb(255 205 0 / 0.08); stroke: #ffdf36; stroke-width: 2px; pointer-events: all; cursor: help; }
+.nafas-frame rect:is(:hover, :focus) { stroke: #fff; outline: none; }
+.nafas-tooltip {
+  position: absolute; max-inline-size: 100%; box-sizing: border-box; padding: 0.3rem 0.6rem; border-radius: 0.4rem;
+  color: #F2EDE4; background: rgb(7 11 20 / 0.92); font-size: var(--step--1); pointer-events: none;
+}
+
+/* the same display box as the comparison slider: tall X-rays never exceed 70% of the viewport height */
+.localize { padding: 1rem; }
+.localize-stage .nafas-frame > img:first-child { block-size: auto; max-block-size: 70svh; object-fit: contain; }
+
+.foci { padding: 1.5rem; }
+.foci-count { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 1rem; color: var(--muted); }
+.foci-count-num { font-size: var(--step-3); color: var(--text); line-height: 1; }
+.foci-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.foci-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.65rem;
+  border-block-end: 1px solid var(--line); font-size: var(--step--1);
+}
+.foci-list li::before { content: none; }
+.foci-region { color: var(--text); }
+.foci-conf { color: var(--amber-text); font-weight: 600; }
+.foci-hint, .foci-note { color: var(--muted); font-size: var(--step--1); margin: 0.9rem 0 0; }
+.foci-warn { margin: 0.9rem 0 0; font-size: var(--step--1); }

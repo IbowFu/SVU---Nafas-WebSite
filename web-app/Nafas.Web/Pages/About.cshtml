@@ -1,0 +1,67 @@
+@page
+@model AboutModel
+@{
+    ViewData["Title"] = L["about_title"].Value;
+    ViewData["Page"] = "about";
+}
+
+<section class="page-head container">
+    <p class="eyebrow">@L["about_eyebrow"]</p>
+    <h1>@L["about_title"]</h1>
+    <p class="lead">@L["about_lead"]</p>
+</section>
+
+<section class="container prose">
+    <article class="glass prose-card brand-card" data-reveal>
+        <div class="brand-card-art"><partial name="_LogoLockup" model='"full"' /></div>
+        <h2>@L["about_brand_title"]</h2>
+        <p>@L["about_brand_text"]</p>
+        <ul class="brand-legend">
+            <li><span class="dot dot-green" aria-hidden="true"></span>@L["about_brand_green"]</li>
+            <li><span class="dot dot-red" aria-hidden="true"></span>@L["about_brand_red"]</li>
+            <li><span class="dot dot-silver" aria-hidden="true"></span>@L["about_brand_steth"]</li>
+            <li><span class="dot dot-thread" aria-hidden="true"></span>@L["about_brand_thread"]</li>
+        </ul>
+    </article>
+
+    <article class="glass prose-card" data-reveal>
+        <h2>@L["about_mission_title"]</h2>
+        <p>@L["about_mission_text"]</p>
+    </article>
+
+    <article class="glass prose-card" data-reveal>
+        <h2>@L["about_how_title"]</h2>
+        <ol class="flow">
+            <li>@L["about_how_1"]</li>
+            <li>@L["about_how_2"]</li>
+            <li>@L["about_how_3"]</li>
+            <li>@L["about_how_4"]</li>
+        </ol>
+    </article>
+
+    <article class="glass prose-card" data-reveal>
+        <h2>@L["about_limits_title"]</h2>
+        <ul class="checks">
+            <li>@L["about_limit_1"]</li>
+            <li>@L["about_limit_2"]</li>
+            <li>@L["about_limit_3"]</li>
+            <li>@L["about_limit_4"]</li>
+        </ul>
+    </article>
+
+    <article class="glass prose-card" data-reveal>
+        <h2>@L["about_privacy_title"]</h2>
+        <p>@L["about_privacy_text"]</p>
+    </article>
+
+    <article class="glass prose-card" data-reveal>
+        <h2>@L["about_tech_title"]</h2>
+        <ul class="tags" dir="ltr">
+            <li>DenseNet121</li><li>Grad-CAM</li><li>TensorFlow / Keras</li><li>FastAPI</li>
+            <li>ASP.NET Core 8</li><li>Razor Pages</li><li>EF Core</li><li>ASP.NET Identity</li>
+            <li>QuestPDF</li><li>GSAP</li><li>Three.js</li><li>Lenis</li>
+        </ul>
+    </article>
+
+    <partial name="_Disclaimer" />
+</section>

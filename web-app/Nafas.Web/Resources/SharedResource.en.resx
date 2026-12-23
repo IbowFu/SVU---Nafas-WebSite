@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="brand_name" xml:space="preserve"><value>Nafas</value></data>
+  <data name="skip_to_content" xml:space="preserve"><value>Skip to content</value></data>
+  <data name="meta_description" xml:space="preserve"><value>Nafas: a decision-support tool that flags signs of pneumonia in chest X-rays and explains its result with a heat map. Not a medical diagnosis.</value></data>
+  <data name="nav_main" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="nav_footer" xml:space="preserve"><value>Footer links</value></data>
+  <data name="nav_menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="nav_home" xml:space="preserve"><value>Home</value></data>
+  <data name="nav_analyze" xml:space="preserve"><value>Analyze</value></data>
+  <data name="nav_history" xml:space="preserve"><value>History</value></data>
+  <data name="nav_model" xml:space="preserve"><value>Model</value></data>
+  <data name="nav_about" xml:space="preserve"><value>About</value></data>
+  <data name="nav_admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="nav_login" xml:space="preserve"><value>Sign in</value></data>
+  <data name="nav_register" xml:space="preserve"><value>Create account</value></data>
+  <data name="nav_logout" xml:space="preserve"><value>Sign out</value></data>
+  <data name="theme_toggle" xml:space="preserve"><value>Switch between dark and light mode</value></data>
+  <data name="footer_tagline" xml:space="preserve"><value>AI decision support for reading chest X-rays.</value></data>
+  <data name="disclaimer" xml:space="preserve"><value>Decision-support tool, not a medical diagnosis.</value></data>
+  <data name="disclaimer_extra" xml:space="preserve"><value>The model was trained on paediatric images from a single centre and does not replace clinical examination or a physician's judgement.</value></data>
+  <data name="hero_eyebrow" xml:space="preserve"><value>AI clinical decision support</value></data>
+  <data name="hero_title" xml:space="preserve"><value>A clearer breath, a calmer decision</value></data>
+  <data name="hero_lead" xml:space="preserve"><value>Upload a chest X-ray and Nafas shows, on a heat map, the regions that raised suspicion of pneumonia. You see what the model saw, then you decide.</value></data>
+  <data name="hero_cta" xml:space="preserve"><value>Analyze an X-ray</value></data>
+  <data name="hero_secondary" xml:space="preserve"><value>How it works</value></data>
+  <data name="how_eyebrow" xml:space="preserve"><value>Three steps</value></data>
+  <data name="how_title" xml:space="preserve"><value>From image to insight in seconds</value></data>
+  <data name="how_1_title" xml:space="preserve"><value>Upload the image</value></data>
+  <data name="how_1_text" xml:space="preserve"><value>A JPEG or PNG from your device. We verify its real type and strip its metadata (EXIF) before any processing.</value></data>
+  <data name="how_2_title" xml:space="preserve"><value>The model reads it</value></data>
+  <data name="how_2_text" xml:space="preserve"><value>A neural network (DenseNet121) analyses the image and returns a pneumonia indicator with a Grad-CAM map.</value></data>
+  <data name="how_3_title" xml:space="preserve"><value>Read the result clearly</value></data>
+  <data name="how_3_text" xml:space="preserve"><value>Compare the original with the heat map and download a PDF report in Arabic or English.</value></data>
+  <data name="explain_eyebrow" xml:space="preserve"><value>Transparency</value></data>
+  <data name="explain_title" xml:space="preserve"><value>Not a black box</value></data>
+  <data name="explain_text" xml:space="preserve"><value>Beside every result you get a heat map (Grad-CAM) showing the regions that raised the pneumonia indicator most. It does not pinpoint disease, but it lets you check: did the model look at the lungs, or at something else?</value></data>
+  <data name="explain_point_1" xml:space="preserve"><value>A visual explanation for every result</value></data>
+  <data name="explain_point_2" xml:space="preserve"><value>A warning when the result is close to the decision threshold</value></data>
+  <data name="explain_point_3" xml:space="preserve"><value>Real performance metrics shown openly on the model page</value></data>
+  <data name="explain_figure_alt" xml:space="preserve"><value>Illustration of lungs with a heat map</value></data>
+  <data name="explain_figure_caption" xml:space="preserve"><value>An illustration, not a real X-ray.</value></data>
+  <data name="values_eyebrow" xml:space="preserve"><value>Our principles</value></data>
+  <data name="values_title" xml:space="preserve"><value>Three commitments</value></data>
+  <data name="value_1_title" xml:space="preserve"><value>Recall above all</value></data>
+  <data name="value_1_text" xml:space="preserve"><value>The decision threshold is set to catch as many pneumonia cases as possible, even at the cost of some false alarms. Missing disease is worse.</value></data>
+  <data name="value_2_title" xml:space="preserve"><value>Privacy by design</value></data>
+  <data name="value_2_text" xml:space="preserve"><value>No names, no patient numbers. The report code is random and anonymous, and EXIF data is removed from every image. Each user sees only their own history.</value></data>
+  <data name="value_3_title" xml:space="preserve"><value>The decision is yours</value></data>
+  <data name="value_3_text" xml:space="preserve"><value>A decision-support tool, not a diagnosis. This notice appears everywhere a result is shown.</value></data>
+  <data name="stats_eyebrow" xml:space="preserve"><value>Real numbers</value></data>
+  <data name="stats_title" xml:space="preserve"><value>How the model performs on images it never saw</value></data>
+  <data name="stats_note" xml:space="preserve"><value>These figures were measured on {0} test images the model never saw during training, all paediatric images from a single centre. They do not mean the same performance will hold for other patients or devices.</value></data>
+  <data name="cta_title" xml:space="preserve"><value>Try Nafas on an image</value></data>
+  <data name="cta_text" xml:space="preserve"><value>Create your account and start within a minute.</value></data>
+  <data name="metric_recall" xml:space="preserve"><value>Recall (sensitivity)</value></data>
+  <data name="metric_recall_help" xml:space="preserve"><value>Of every 100 true pneumonia cases, how many the model caught. The most important figure here, because missing disease is worse than a false alarm.</value></data>
+  <data name="metric_specificity" xml:space="preserve"><value>Specificity</value></data>
+  <data name="metric_specificity_help" xml:space="preserve"><value>Of every 100 healthy images, how many the model correctly called healthy.</value></data>
+  <data name="metric_precision" xml:space="preserve"><value>Precision</value></data>
+  <data name="metric_precision_help" xml:space="preserve"><value>When the model says "pneumonia", how often it is right.</value></data>
+  <data name="metric_f1" xml:space="preserve"><value>F1 score</value></data>
+  <data name="metric_f1_help" xml:space="preserve"><value>One number balancing precision and recall.</value></data>
+  <data name="metric_auc" xml:space="preserve"><value>ROC-AUC</value></data>
+  <data name="metric_auc_help" xml:space="preserve"><value>How well the model separates the two classes regardless of threshold. 1.000 is perfect, 0.500 is a coin flip.</value></data>
+  <data name="metric_accuracy" xml:space="preserve"><value>Accuracy</value></data>
+  <data name="metric_accuracy_help" xml:space="preserve"><value>Share of correct classifications overall. Can mislead when the two classes are unbalanced.</value></data>
+  <data name="analyze_eyebrow" xml:space="preserve"><value>New analysis</value></data>
+  <data name="analyze_title" xml:space="preserve"><value>Upload a chest X-ray</value></data>
+  <data name="analyze_lead" xml:space="preserve"><value>Drag the image onto the light box or pick it from your device. Never upload an image that carries patient-identifying data.</value></data>
+  <data name="analyze_drop_title" xml:space="preserve"><value>Drop the image here</value></data>
+  <data name="analyze_drop_hint" xml:space="preserve"><value>JPEG or PNG, up to {0} MB</value></data>
+  <data name="analyze_choose" xml:space="preserve"><value>Choose a file</value></data>
+  <data name="analyze_preview_alt" xml:space="preserve"><value>Preview of the uploaded image</value></data>
+  <data name="analyze_confirm" xml:space="preserve"><value>I confirm the image contains no patient-identifying data (name, ID or date of birth).</value></data>
+  <data name="analyze_submit" xml:space="preserve"><value>Start analysis</value></data>
+  <data name="analyze_change" xml:space="preserve"><value>Change image</value></data>
+  <data name="tips_title" xml:space="preserve"><value>For a better result</value></data>
+  <data name="tip_1" xml:space="preserve"><value>Use a clear frontal chest X-ray (PA or AP).</value></data>
+  <data name="tip_2" xml:space="preserve"><value>The model was trained on children's images; do not rely on it for adults.</value></data>
+  <data name="tip_3" xml:space="preserve"><value>Do not photograph a screen or a printed film.</value></data>
+  <data name="tip_4" xml:space="preserve"><value>Avoid colour or heavily cropped images.</value></data>
+  <data name="err_empty_file" xml:space="preserve"><value>The file is empty.</value></data>
+  <data name="err_file_too_large" xml:space="preserve"><value>The file is larger than allowed.</value></data>
+  <data name="err_unsupported_media_type" xml:space="preserve"><value>The file is not a valid JPEG or PNG image.</value></data>
+  <data name="err_invalid_image" xml:space="preserve"><value>The image is corrupted or incomplete.</value></data>
+  <data name="err_image_too_small" xml:space="preserve"><value>The image is too small. The shorter side must be at least 128 px.</value></data>
+  <data name="err_image_dimensions_too_large" xml:space="preserve"><value>The image dimensions are too large.</value></data>
+  <data name="err_not_grayscale" xml:space="preserve"><value>The image is in colour; a grayscale X-ray is expected.</value></data>
+  <data name="err_ai_unavailable" xml:space="preserve"><value>The analysis service is unavailable right now. Please try again shortly.</value></data>
+  <data name="err_ai_bad_response" xml:space="preserve"><value>The analysis service returned an invalid response. Please try again.</value></data>
+  <data name="err_unknown" xml:space="preserve"><value>An unexpected error occurred.</value></data>
+  <data name="err_confirm_required" xml:space="preserve"><value>Please confirm the image contains no patient-identifying data.</value></data>
+  <data name="result_title" xml:space="preserve"><value>Analysis result</value></data>
+  <data name="result_eyebrow" xml:space="preserve"><value>Report</value></data>
+  <data name="verdict_pneumonia" xml:space="preserve"><value>Possible pneumonia</value></data>
+  <data name="verdict_normal" xml:space="preserve"><value>No signs of pneumonia</value></data>
+  <data name="result_borderline" xml:space="preserve"><value>Close to the decision threshold, review with care</value></data>
+  <data name="result_compare_label" xml:space="preserve"><value>Comparison of the original image and the heat map</value></data>
+  <data name="result_original" xml:space="preserve"><value>Original</value></data>
+  <data name="result_heatmap" xml:space="preserve"><value>Heat map</value></data>
+  <data name="result_original_alt" xml:space="preserve"><value>The original X-ray</value></data>
+  <data name="result_heatmap_alt" xml:space="preserve"><value>Grad-CAM heat map over the image</value></data>
+  <data name="result_slider_label" xml:space="preserve"><value>Drag to compare the original with the heat map</value></data>
+  <data name="result_heatmap_caption" xml:space="preserve"><value>Warm regions (red and yellow) influenced the pneumonia indicator the most. This explains the model's behaviour; it does not locate disease.</value></data>
+  <data name="result_indicator" xml:space="preserve"><value>Pneumonia indicator</value></data>
+  <data name="result_threshold_mark" xml:space="preserve"><value>Tick mark = decision threshold</value></data>
+  <data name="result_confidence" xml:space="preserve"><value>Classification confidence</value></data>
+  <data name="result_threshold" xml:space="preserve"><value>Decision threshold</value></data>
+  <data name="result_time" xml:space="preserve"><value>Analysis time</value></data>
+  <data name="result_model" xml:space="preserve"><value>Model version</value></data>
+  <data name="result_date" xml:space="preserve"><value>Date</value></data>
+  <data name="result_explain_title" xml:space="preserve"><value>What does this result mean?</value></data>
+  <data name="result_explain_pneumonia" xml:space="preserve"><value>The model found patterns resembling those usually seen in pneumonia. This does not confirm infection; it needs review by a qualified physician together with symptoms and clinical examination.</value></data>
+  <data name="result_explain_normal" xml:space="preserve"><value>The model did not find enough patterns resembling pneumonia. Absence of signs does not rule out disease; if symptoms persist, seek medical care.</value></data>
+  <data name="result_explain_borderline" xml:space="preserve"><value>Because the score is close to the decision threshold, it is less conclusive than usual. Review it with extra care.</value></data>
+  <data name="result_pdf" xml:space="preserve"><value>Download PDF report</value></data>
+  <data name="result_pdf_other_en" xml:space="preserve"><value>PDF in English</value></data>
+  <data name="result_pdf_other_ar" xml:space="preserve"><value>PDF in Arabic</value></data>
+  <data name="result_new" xml:space="preserve"><value>New analysis</value></data>
+  <data name="result_delete" xml:space="preserve"><value>Delete this analysis</value></data>
+  <data name="js_confirm_delete" xml:space="preserve"><value>Delete this analysis permanently? This cannot be undone.</value></data>
+  <data name="history_eyebrow" xml:space="preserve"><value>Your records</value></data>
+  <data name="history_title" xml:space="preserve"><value>Analysis history</value></data>
+  <data name="history_lead" xml:space="preserve"><value>All your analyses in one place, visible only to you.</value></data>
+  <data name="history_noscript" xml:space="preserve"><value>The history page needs JavaScript.</value></data>
+  <data name="history_chart_split" xml:space="preserve"><value>Breakdown</value></data>
+  <data name="history_chart_30d" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="history_kpi_total" xml:space="preserve"><value>Total</value></data>
+  <data name="history_kpi_pneumonia" xml:space="preserve"><value>Possible pneumonia</value></data>
+  <data name="history_kpi_avg" xml:space="preserve"><value>Average confidence</value></data>
+  <data name="history_search" xml:space="preserve"><value>Search by report code</value></data>
+  <data name="history_filter_verdict" xml:space="preserve"><value>Filter by result</value></data>
+  <data name="history_all" xml:space="preserve"><value>All</value></data>
+  <data name="history_pneumonia" xml:space="preserve"><value>Pneumonia</value></data>
+  <data name="history_normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="history_from" xml:space="preserve"><value>From</value></data>
+  <data name="history_to" xml:space="preserve"><value>To</value></data>
+  <data name="history_empty_title" xml:space="preserve"><value>No results</value></data>
+  <data name="history_empty_text" xml:space="preserve"><value>No matching analyses. Start a new one.</value></data>
+  <data name="history_more" xml:space="preserve"><value>Show more</value></data>
+  <data name="model_eyebrow" xml:space="preserve"><value>Transparency</value></data>
+  <data name="model_title" xml:space="preserve"><value>About the model</value></data>
+  <data name="model_lead" xml:space="preserve"><value>Everything you need to judge the model yourself: its real metrics, its limits and how it was trained.</value></data>
+  <data name="model_unavailable_title" xml:space="preserve"><value>Model information is unavailable right now</value></data>
+  <data name="model_unavailable_text" xml:space="preserve"><value>The analysis service could not be reached. Make sure it is running, then try again.</value></data>
+  <data name="model_retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="model_population_title" xml:space="preserve"><value>Scope of validity</value></data>
+  <data name="model_population_text" xml:space="preserve"><value>Trained on chest X-rays of children (about 1-5 years) from a single centre. Not validated on adults or other devices, so do not generalise its results beyond this scope.</value></data>
+  <data name="model_metrics_title" xml:space="preserve"><value>Performance metrics (test set)</value></data>
+  <data name="model_confusion_title" xml:space="preserve"><value>Confusion matrix</value></data>
+  <data name="cm_pred_normal" xml:space="preserve"><value>Predicted: normal</value></data>
+  <data name="cm_pred_pneumonia" xml:space="preserve"><value>Predicted: pneumonia</value></data>
+  <data name="cm_actual_normal" xml:space="preserve"><value>Actual: normal</value></data>
+  <data name="cm_actual_pneumonia" xml:space="preserve"><value>Actual: pneumonia</value></data>
+  <data name="cm_tn" xml:space="preserve"><value>True negative</value></data>
+  <data name="cm_fp" xml:space="preserve"><value>False alarm</value></data>
+  <data name="cm_fn" xml:space="preserve"><value>Missed pneumonia</value></data>
+  <data name="cm_tp" xml:space="preserve"><value>Detected pneumonia</value></data>
+  <data name="model_details_title" xml:space="preserve"><value>Technical details</value></data>
+  <data name="model_version" xml:space="preserve"><value>Model version</value></data>
+  <data name="model_backbone" xml:space="preserve"><value>Architecture</value></data>
+  <data name="model_params" xml:space="preserve"><value>Parameters</value></data>
+  <data name="model_input" xml:space="preserve"><value>Input size</value></data>
+  <data name="model_threshold" xml:space="preserve"><value>Decision threshold</value></data>
+  <data name="model_threshold_policy" xml:space="preserve"><value>Threshold policy</value></data>
+  <data name="model_split" xml:space="preserve"><value>Data split (train / validation / test)</value></data>
+  <data name="model_trained" xml:space="preserve"><value>Trained at</value></data>
+  <data name="model_dataset" xml:space="preserve"><value>Dataset</value></data>
+  <data name="model_limits_title" xml:space="preserve"><value>Model limitations</value></data>
+  <data name="about_eyebrow" xml:space="preserve"><value>About the project</value></data>
+  <data name="about_title" xml:space="preserve"><value>Nafas</value></data>
+  <data name="about_lead" xml:space="preserve"><value>A graduation project building a tool that supports reading chest X-rays and explains its result instead of just issuing it.</value></data>
+  <data name="about_mission_title" xml:space="preserve"><value>Why Nafas?</value></data>
+  <data name="about_mission_text" xml:space="preserve"><value>Pneumonia is among the leading causes of death in children under five, and reading X-rays takes expertise that is not available everywhere. Nafas does not replace the physician; it is a fast, explained second opinion that draws attention to images deserving a closer look.</value></data>
+  <data name="about_how_title" xml:space="preserve"><value>How does it work?</value></data>
+  <data name="about_how_1" xml:space="preserve"><value>The image is uploaded and cleaned: we verify its real type and strip its metadata.</value></data>
+  <data name="about_how_2" xml:space="preserve"><value>It passes through a DenseNet121 network trained with transfer learning on chest X-rays.</value></data>
+  <data name="about_how_3" xml:space="preserve"><value>A pneumonia indicator comes out and is compared with a decision threshold chosen to maximise recall.</value></data>
+  <data name="about_how_4" xml:space="preserve"><value>A Grad-CAM map explains what the model saw, and the result is saved in your history.</value></data>
+  <data name="about_limits_title" xml:space="preserve"><value>Limits you should know</value></data>
+  <data name="about_limit_1" xml:space="preserve"><value>Trained on children's images from one centre, so do not rely on it for adults.</value></data>
+  <data name="about_limit_2" xml:space="preserve"><value>It can be wrong: false alarms and, more seriously, missed cases.</value></data>
+  <data name="about_limit_3" xml:space="preserve"><value>The heat map explains the model; it does not locate disease.</value></data>
+  <data name="about_limit_4" xml:space="preserve"><value>It does not replace clinical examination or a specialist's opinion.</value></data>
+  <data name="about_privacy_title" xml:space="preserve"><value>Privacy</value></data>
+  <data name="about_privacy_text" xml:space="preserve"><value>We neither ask for nor store any patient-identifying data. Every image is re-encoded to remove its metadata, and each user sees only their own history. Even the administrator cannot browse other people's images.</value></data>
+  <data name="about_brand_title" xml:space="preserve"><value>What the logo means</value></data>
+  <data name="about_brand_text" xml:space="preserve"><value>Two lungs breathing light: a green right lung and a red left one. It is the whole idea of the project: a tool that helps the doctor tell what is healthy from what deserves attention, then leaves the decision to them.</value></data>
+  <data name="about_brand_green" xml:space="preserve"><value>The glowing green lung: healthy and reassuring.</value></data>
+  <data name="about_brand_red" xml:space="preserve"><value>The glowing red lung: what deserves review and attention.</value></data>
+  <data name="about_brand_steth" xml:space="preserve"><value>The stethoscope: the doctor who listens and decides. The system assists and never replaces.</value></data>
+  <data name="about_brand_thread" xml:space="preserve"><value>The thread: ties the project's name to the lungs, symbolising the link between artificial intelligence and the doctor.</value></data>
+  <data name="about_tech_title" xml:space="preserve"><value>Technology</value></data>
+  <data name="login_title" xml:space="preserve"><value>Sign in</value></data>
+  <data name="login_lead" xml:space="preserve"><value>Sign in to analyse images and review your history.</value></data>
+  <data name="login_invalid" xml:space="preserve"><value>The email or password is incorrect.</value></data>
+  <data name="login_locked" xml:space="preserve"><value>Sign-in is temporarily blocked after too many attempts. Please try again shortly.</value></data>
+  <data name="login_remember" xml:space="preserve"><value>Remember me</value></data>
+  <data name="login_submit" xml:space="preserve"><value>Sign in</value></data>
+  <data name="login_no_account" xml:space="preserve"><value>No account yet?</value></data>
+  <data name="register_title" xml:space="preserve"><value>Create an account</value></data>
+  <data name="register_lead" xml:space="preserve"><value>Choose your role. The account is personal and nobody else can see your history.</value></data>
+  <data name="register_password_hint" xml:space="preserve"><value>At least 8 characters, including a digit.</value></data>
+  <data name="register_submit" xml:space="preserve"><value>Create account</value></data>
+  <data name="register_have_account" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="role_doctor" xml:space="preserve"><value>Doctor</value></data>
+  <data name="role_student" xml:space="preserve"><value>Student</value></data>
+  <data name="role_admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="field_name" xml:space="preserve"><value>Name</value></data>
+  <data name="field_email" xml:space="preserve"><value>Email</value></data>
+  <data name="field_password" xml:space="preserve"><value>Password</value></data>
+  <data name="field_confirm_password" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="field_role" xml:space="preserve"><value>Role</value></data>
+  <data name="val_required" xml:space="preserve"><value>{0} is required.</value></data>
+  <data name="val_email" xml:space="preserve"><value>{0} is not a valid format.</value></data>
+  <data name="val_maxlen" xml:space="preserve"><value>{0} must not exceed {1} characters.</value></data>
+  <data name="val_compare" xml:space="preserve"><value>{0} does not match {1}.</value></data>
+  <data name="val_role" xml:space="preserve"><value>Choose a valid role.</value></data>
+  <data name="idErr_Default" xml:space="preserve"><value>An unexpected error occurred.</value></data>
+  <data name="idErr_DuplicateEmail" xml:space="preserve"><value>This email is already registered.</value></data>
+  <data name="idErr_InvalidEmail" xml:space="preserve"><value>The email address is not valid.</value></data>
+  <data name="idErr_PasswordMismatch" xml:space="preserve"><value>Incorrect password.</value></data>
+  <data name="idErr_PasswordRequiresDigit" xml:space="preserve"><value>The password must contain at least one digit.</value></data>
+  <data name="idErr_PasswordRequiresLower" xml:space="preserve"><value>The password must contain at least one lowercase letter.</value></data>
+  <data name="idErr_PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>The password must contain at least one special character.</value></data>
+  <data name="idErr_PasswordRequiresUpper" xml:space="preserve"><value>The password must contain at least one uppercase letter.</value></data>
+  <data name="idErr_PasswordTooShort" xml:space="preserve"><value>The password is too short; the minimum is {0} characters.</value></data>
+  <data name="error_title" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="error_text" xml:space="preserve"><value>We could not complete your request. Please try again shortly.</value></data>
+  <data name="error_404_title" xml:space="preserve"><value>Page not found</value></data>
+  <data name="error_404_text" xml:space="preserve"><value>The page may have moved or no longer exists.</value></data>
+  <data name="error_home" xml:space="preserve"><value>Back to home</value></data>
+  <data name="denied_title" xml:space="preserve"><value>Access denied</value></data>
+  <data name="denied_text" xml:space="preserve"><value>This page is reserved for users with higher permissions.</value></data>
+  <data name="admin_eyebrow" xml:space="preserve"><value>Administration</value></data>
+  <data name="admin_title" xml:space="preserve"><value>Admin dashboard</value></data>
+  <data name="admin_lead" xml:space="preserve"><value>Aggregate statistics and user management.</value></data>
+  <data name="admin_total" xml:space="preserve"><value>Total analyses</value></data>
+  <data name="admin_pneumonia" xml:space="preserve"><value>Possible pneumonia</value></data>
+  <data name="admin_normal" xml:space="preserve"><value>Normal cases</value></data>
+  <data name="admin_active" xml:space="preserve"><value>Active users (30 days)</value></data>
+  <data name="admin_privacy_note" xml:space="preserve"><value>To protect privacy, this page shows neither users' images nor their individual results, only aggregate counts.</value></data>
+  <data name="admin_users" xml:space="preserve"><value>Users</value></data>
+  <data name="admin_analyses" xml:space="preserve"><value>Analyses</value></data>
+  <data name="admin_status" xml:space="preserve"><value>Status</value></data>
+  <data name="admin_actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="admin_save" xml:space="preserve"><value>Save</value></data>
+  <data name="admin_saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="admin_lock" xml:space="preserve"><value>Suspend</value></data>
+  <data name="admin_unlock" xml:space="preserve"><value>Reactivate</value></data>
+  <data name="admin_locked" xml:space="preserve"><value>Suspended</value></data>
+  <data name="admin_active_user" xml:space="preserve"><value>Active</value></data>
+  <data name="admin_err_invalid_role" xml:space="preserve"><value>Invalid role.</value></data>
+  <data name="admin_err_user_not_found" xml:space="preserve"><value>User not found.</value></data>
+  <data name="admin_err_cannot_demote_self" xml:space="preserve"><value>You cannot remove your own admin role.</value></data>
+  <data name="admin_err_last_admin" xml:space="preserve"><value>At least one admin must remain.</value></data>
+  <data name="admin_err_update_failed" xml:space="preserve"><value>The change could not be saved.</value></data>
+  <data name="admin_err_cannot_lock_self" xml:space="preserve"><value>You cannot suspend your own account.</value></data>
+  <data name="js_err_type" xml:space="preserve"><value>Choose a JPEG or PNG image.</value></data>
+  <data name="js_err_empty" xml:space="preserve"><value>The file is empty.</value></data>
+  <data name="js_err_size" xml:space="preserve"><value>The file is larger than {max} MB.</value></data>
+  <data name="js_err_confirm" xml:space="preserve"><value>Please confirm the image contains no patient-identifying data.</value></data>
+  <data name="js_err_network" xml:space="preserve"><value>Could not reach the server. Check your connection.</value></data>
+  <data name="js_err_timeout" xml:space="preserve"><value>The analysis took longer than usual. Please try again.</value></data>
+  <data name="js_err_429" xml:space="preserve"><value>Too many requests in a short time. Please wait a moment.</value></data>
+  <data name="js_err_auth" xml:space="preserve"><value>Your session expired. Please sign in again.</value></data>
+  <data name="js_err_generic" xml:space="preserve"><value>Something went wrong. Please try again.</value></data>
+  <data name="js_file_ready" xml:space="preserve"><value>Selected "{name}" ({size}). Confirm the statement, then start the analysis.</value></data>
+  <data name="js_status_uploading" xml:space="preserve"><value>Uploading the image…</value></data>
+  <data name="js_status_preparing" xml:space="preserve"><value>Preparing and cleaning the image…</value></data>
+  <data name="js_status_analyzing" xml:space="preserve"><value>The model is reading the image…</value></data>
+  <data name="js_status_heatmap" xml:space="preserve"><value>Drawing the heat map…</value></data>
+  <data name="js_status_done" xml:space="preserve"><value>Analysis complete</value></data>
+  <data name="js_verdict_pneumonia" xml:space="preserve"><value>Possible pneumonia</value></data>
+  <data name="js_verdict_normal" xml:space="preserve"><value>No signs</value></data>
+  <data name="js_borderline" xml:space="preserve"><value>Near threshold</value></data>
+  <data name="js_legend_pneumonia" xml:space="preserve"><value>Possible pneumonia</value></data>
+  <data name="js_legend_normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="js_chart_none" xml:space="preserve"><value>No data yet</value></data>
+  <data name="js_chart_30d_summary" xml:space="preserve"><value>Bar chart: {total} analyses over {days} days</value></data>
+  <data name="js_bar_tip" xml:space="preserve"><value>{date}: {count}</value></data>
+  <data name="js_load_error" xml:space="preserve"><value>Could not load the history.</value></data>
+  <data name="js_retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="loc_viewer_label" xml:space="preserve"><value>Opacity localization viewer</value></data>
+  <data name="loc_caption" xml:space="preserve"><value>Boxes are approximate: region names are inferred from the box position on a standard frontal view and do not identify lobes. Opacity is non-specific and not sufficient for diagnosis; the result needs review by a qualified physician.</value></data>
+  <data name="loc_title" xml:space="preserve"><value>Detected foci</value></data>
+  <data name="loc_count" xml:space="preserve"><value>focus detected</value></data>
+  <data name="loc_confidence" xml:space="preserve"><value>Detector confidence</value></data>
+  <data name="loc_confidence_note" xml:space="preserve"><value>Detector confidence is an experimental score, not a clinical probability.</value></data>
+  <data name="loc_secondary" xml:space="preserve"><value>These foci appeared at a lowered detection threshold, so their confidence is lower and they need extra checking.</value></data>
+  <data name="loc_diffuse" xml:space="preserve"><value>The detector found no clear box. This neither proves diffuse involvement nor rules out disease.</value></data>
+  <data name="loc_negative" xml:space="preserve"><value>No boxes are shown because the classifier found no signs of pneumonia.</value></data>
+  <data name="loc_review" xml:space="preserve"><value>The classifier and the detector disagree; medical review is required. The classifier result was not changed.</value></data>
+  <data name="detector_title" xml:space="preserve"><value>Localization detector (YOLO)</value></data>
+  <data name="detector_status" xml:space="preserve"><value>Status</value></data>
+  <data name="detector_available" xml:space="preserve"><value>Available</value></data>
+  <data name="detector_unavailable" xml:space="preserve"><value>Currently unavailable: classification continues without localization</value></data>
+  <data name="detector_arch" xml:space="preserve"><value>Architecture</value></data>
+  <data name="detector_runtime" xml:space="preserve"><value>Runtime</value></data>
+  <data name="detector_version" xml:space="preserve"><value>Detector version</value></data>
+  <data name="detector_input" xml:space="preserve"><value>Input size</value></data>
+  <data name="detector_conf" xml:space="preserve"><value>Confidence threshold</value></data>
+  <data name="detector_iou" xml:space="preserve"><value>Overlap threshold (NMS)</value></data>
+  <data name="detector_map50" xml:space="preserve"><value>mAP@50</value></data>
+  <data name="detector_map5095" xml:space="preserve"><value>mAP@50-95</value></data>
+  <data name="detector_precision" xml:space="preserve"><value>Precision</value></data>
+  <data name="detector_recall" xml:space="preserve"><value>Recall</value></data>
+  <data name="detector_dataset" xml:space="preserve"><value>Training data</value></data>
+  <data name="detector_trained" xml:space="preserve"><value>Trained at</value></data>
+  <data name="detector_limits_title" xml:space="preserve"><value>Localization detector limitations</value></data>
+  <data name="detector_note" xml:space="preserve"><value>Thresholds and metrics are experimental, not clinical performance indicators. External validation and medical supervision are required.</value></data>
+</root>

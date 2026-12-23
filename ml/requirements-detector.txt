@@ -1,0 +1,11 @@
+# Nafas - YOLO detector TRAINING dependencies (training environment only).
+# Do NOT install these in ai-service: the service runs the exported ONNX with onnxruntime only (no PyTorch).
+# Colab: the notebook installs these itself. Local GPU: use a separate venv (WSL2 / Linux + NVIDIA driver).
+ultralytics>=8.3,<9
+pydicom
+pylibjpeg
+pylibjpeg-libjpeg
+onnx
+onnxruntime
+pyyaml
+huggingface_hub   # only for publish_models.py

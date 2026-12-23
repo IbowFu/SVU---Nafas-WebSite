@@ -1,0 +1,9 @@
+@* Full brand lockup: name + thread + lungs + stethoscope. Model: "compact" (header) or "full". Language follows the culture. *@
+@model string
+@{
+    var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ar" : "en";
+    var kind = Model == "full" ? "full" : "compact";
+    var (w, h) = kind == "full" ? (547, 276) : (592, 238);
+}
+<img class="lockup lockup-@kind logo-for-dark" src="~/img/logo/nafas-logo-@lang-@kind-dark.svg" width="@w" height="@h" alt="@L["brand_name"]" decoding="async" />
+<img class="lockup lockup-@kind logo-for-light" src="~/img/logo/nafas-logo-@lang-@kind-light.svg" width="@w" height="@h" alt="@L["brand_name"]" decoding="async" />

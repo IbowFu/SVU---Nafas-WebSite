@@ -1,0 +1,13 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = L["error_title"].Value;
+    ViewData["Page"] = "error";
+}
+
+<section class="container error-page">
+    <p class="mono error-code">@Model.Code</p>
+    <h1>@(Model.Code == 404 ? L["error_404_title"] : L["error_title"])</h1>
+    <p class="lead">@(Model.Code == 404 ? L["error_404_text"] : L["error_text"])</p>
+    <a class="btn btn-primary" data-magnetic href="/">@L["error_home"]</a>
+</section>

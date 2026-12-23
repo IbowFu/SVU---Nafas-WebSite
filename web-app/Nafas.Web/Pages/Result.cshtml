@@ -1,0 +1,162 @@
+@page "{id:guid}"
+@model ResultModel
+@using Nafas.Application.Models
+@{
+    var r = Model.Record;
+    var verdictKey = UiFormat.VerdictKey(r.Verdict);
+    ViewData["Title"] = L["result_title"].Value + " " + r.PublicCode;
+    ViewData["Page"] = "result";
+    var loc = Model.Localization;
+    var isAr = UiFormat.IsArabic;
+}
+
+<article class="container result"
+         data-result
+         data-verdict="@verdictKey"
+         data-probability="@UiFormat.Percent(r.PneumoniaProbability, 2)"
+         data-threshold="@UiFormat.Percent(r.Threshold, 2)"
+         data-borderline="@(r.Borderline ? "true" : "false")">
+
+    <header class="result-head">
+        <p class="eyebrow">@L["result_eyebrow"] <span class="mono code">@r.PublicCode</span></p>
+        <h1 class="verdict verdict-@verdictKey" data-reveal-words>@(Model.IsPneumonia ? L["verdict_pneumonia"] : L["verdict_normal"])</h1>
+        @if (r.Borderline)
+        {
+            <p class="badge badge-amber">@L["result_borderline"]</p>
+        }
+    </header>
+
+    <div class="result-grid">
+        <section class="compare glass" aria-label="@L["result_compare_label"]">
+            <div class="compare-stage" data-compare>
+                <img class="compare-base" src="/files/original/@r.Id" alt="@L["result_original_alt"]" />
+                <img class="compare-over" src="/files/heatmap/@r.Id" alt="@L["result_heatmap_alt"]" />
+                <div class="compare-handle" aria-hidden="true"><span></span></div>
+                <span class="compare-tag compare-tag-start">@L["result_original"]</span>
+                <span class="compare-tag compare-tag-end">@L["result_heatmap"]</span>
+            </div>
+            <div class="compare-control">
+                <label for="compare-range" class="visually-hidden">@L["result_slider_label"]</label>
+                <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="50" step="1" data-compare-range />
+            </div>
+            <p class="caption">@L["result_heatmap_caption"]</p>
+        </section>
+
+        <section class="verdict-card glass" aria-labelledby="gauge-title">
+            <h2 id="gauge-title" class="card-title">@L["result_indicator"]</h2>
+
+            <div class="gauge" data-gauge>
+                <svg viewBox="0 0 160 160" role="img" aria-label="@L["result_indicator"] @UiFormat.Percent(r.PneumoniaProbability, 0)%">
+                    <circle class="gauge-track" cx="80" cy="80" r="68" />
+                    <circle class="gauge-value gauge-@verdictKey" cx="80" cy="80" r="68" pathLength="100"
+                            stroke-dasharray="100" stroke-dashoffset="@UiFormat.Fixed(100 - r.PneumoniaProbability * 100, 2)" data-gauge-value />
+                    <g class="gauge-threshold" transform="rotate(@UiFormat.Fixed(r.Threshold * 360, 1) 80 80)"><line x1="80" y1="1" x2="80" y2="17" /></g>
+                </svg>
+                <div class="gauge-label">
+                    <span class="gauge-number mono"><span data-count="@UiFormat.Percent(r.PneumoniaProbability, 1)" data-decimals="1" data-count-now>@UiFormat.Percent(r.PneumoniaProbability, 1)</span><small>%</small></span>
+                    <span class="gauge-caption">@L["result_threshold_mark"]</span>
+                </div>
+            </div>
+
+            <dl class="facts">
+                <div><dt>@L["result_confidence"]</dt><dd class="mono">@UiFormat.Percent(r.Confidence, 1)%</dd></div>
+                <div><dt>@L["result_threshold"]</dt><dd class="mono">@UiFormat.Percent(r.Threshold, 1)%</dd></div>
+                <div><dt>@L["result_time"]</dt><dd class="mono">@r.InferenceMs ms</dd></div>
+                <div><dt>@L["result_model"]</dt><dd class="mono">@r.ModelVersion</dd></div>
+                <div><dt>@L["result_date"]</dt><dd><time class="mono" datetime="@UiFormat.Iso(r.CreatedAtUtc)" data-local-time>@UiFormat.DateUtc(r.CreatedAtUtc)</time></dd></div>
+            </dl>
+
+            <div class="explain">
+                <h3>@L["result_explain_title"]</h3>
+                <p>@(Model.IsPneumonia ? L["result_explain_pneumonia"] : L["result_explain_normal"])</p>
+                @if (r.Borderline)
+                {
+                    <p class="explain-warn">@L["result_explain_borderline"]</p>
+                }
+            </div>
+
+            <div class="result-actions">
+                <a class="btn btn-primary" asp-page="/Result" asp-page-handler="Pdf" asp-route-id="@r.Id" asp-route-lang="@(UiFormat.IsArabic ? "ar" : "en")">@L["result_pdf"]</a>
+                <a class="btn btn-ghost" asp-page="/Result" asp-page-handler="Pdf" asp-route-id="@r.Id" asp-route-lang="@(UiFormat.IsArabic ? "en" : "ar")">@(UiFormat.IsArabic ? L["result_pdf_other_en"] : L["result_pdf_other_ar"])</a>
+                <a class="btn btn-ghost" asp-page="/Analyze">@L["result_new"]</a>
+            </div>
+
+            <form method="post" asp-page-handler="Delete" asp-route-id="@r.Id" class="delete-form" data-confirm="@L["js_confirm_delete"]">
+                <button type="submit" class="link-danger">@L["result_delete"]</button>
+            </form>
+        </section>
+    </div>
+
+    @if (Model.ShowLocalization && loc is not null)
+    {
+        <div class="result-grid localize-grid">
+            <section class="localize glass" aria-label="@L["loc_viewer_label"]">
+                <div class="localize-stage"
+                     data-localize
+                     data-lang="@(isAr ? "ar" : "en")"
+                     data-detections="@Model.DetectionsJson"
+                     data-gradcam-url="/files/heatmap/@r.Id">
+                    <img class="localize-img" src="/files/original/@r.Id" alt="@L["result_original_alt"]" />
+                </div>
+                <p class="caption">@L["loc_caption"]</p>
+            </section>
+
+            <section class="foci glass" aria-labelledby="foci-title">
+                <h2 id="foci-title" class="card-title">@L["loc_title"]</h2>
+
+                <p class="foci-count">
+                    <span class="mono foci-count-num">@loc.Detections.Count</span>
+                    <span>@L["loc_count"]</span>
+                </p>
+
+                @if (loc.HasBoxes)
+                {
+                    <ol class="foci-list">
+                        @foreach (var d in loc.Detections)
+                        {
+                            <li>
+                                <span class="foci-region">@(isAr ? d.RegionAr : d.RegionEn)</span>
+                                <span class="foci-conf mono" title="@L["loc_confidence"]">@UiFormat.Percent(d.Confidence, 0)%</span>
+                            </li>
+                        }
+                    </ol>
+                    <p class="foci-hint">@L["loc_confidence_note"]</p>
+                    @if (loc.SecondaryAttempted)
+                    {
+                        <p class="explain-warn foci-warn">@L["loc_secondary"]</p>
+                    }
+                }
+                else if (loc.Status == LocalizationStatuses.DiffuseNoBox)
+                {
+                    <p class="foci-note">@L["loc_diffuse"]</p>
+                }
+                else
+                {
+                    <p class="foci-note">@L["loc_negative"]</p>
+                }
+
+                @if (loc.ReviewRequired)
+                {
+                    <p class="explain-warn foci-warn" role="alert">@L["loc_review"]</p>
+                }
+            </section>
+        </div>
+    }
+
+    <partial name="_Disclaimer" />
+</article>
+
+@section Styles {
+    @if (Model.ShowLocalization)
+    {
+        <link rel="stylesheet" href="~/css/localization.css" asp-append-version="true" />
+    }
+}
+
+@section Scripts {
+    <script type="module" src="~/js/pages/result.js" asp-append-version="true"></script>
+    @if (Model.ShowLocalization)
+    {
+        <script type="module" src="~/js/pages/result-localization.js" asp-append-version="true"></script>
+    }
+}

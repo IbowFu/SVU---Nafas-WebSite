@@ -1,0 +1,184 @@
+@page
+@model ModelInfoModel
+@{
+    ViewData["Title"] = L["model_title"].Value;
+    ViewData["Page"] = "model";
+    var info = Model.Info;
+    var m = info?.Test;
+}
+
+<section class="page-head container">
+    <p class="eyebrow">@L["model_eyebrow"]</p>
+    <h1>@L["model_title"]</h1>
+    <p class="lead">@L["model_lead"]</p>
+</section>
+
+<section class="container model-info">
+    @if (info is null)
+    {
+        <div class="notice glass" role="status">
+            <strong>@L["model_unavailable_title"]</strong>
+            <p>@L["model_unavailable_text"]</p>
+            <a class="btn btn-ghost btn-sm" asp-page="/ModelInfo">@L["model_retry"]</a>
+        </div>
+    }
+    else
+    {
+        <div class="warn-banner" role="note">
+            <strong>@L["model_population_title"]</strong>
+            <span>@L["model_population_text"]</span>
+        </div>
+
+        @if (m is not null)
+        {
+            <h2 class="section-sub">@L["model_metrics_title"]</h2>
+            <dl class="metric-grid">
+                <div class="metric glass"><dt>@L["metric_recall"]</dt><dd class="mono">@UiFormat.Percent(m.Recall)<small>%</small></dd><p>@L["metric_recall_help"]</p></div>
+                <div class="metric glass"><dt>@L["metric_specificity"]</dt><dd class="mono">@UiFormat.Percent(m.Specificity)<small>%</small></dd><p>@L["metric_specificity_help"]</p></div>
+                <div class="metric glass"><dt>@L["metric_precision"]</dt><dd class="mono">@UiFormat.Percent(m.Precision)<small>%</small></dd><p>@L["metric_precision_help"]</p></div>
+                <div class="metric glass"><dt>@L["metric_f1"]</dt><dd class="mono">@UiFormat.Percent(m.F1)<small>%</small></dd><p>@L["metric_f1_help"]</p></div>
+                <div class="metric glass"><dt>@L["metric_auc"]</dt><dd class="mono">@UiFormat.Fixed(m.RocAuc, 3)</dd><p>@L["metric_auc_help"]</p></div>
+                <div class="metric glass"><dt>@L["metric_accuracy"]</dt><dd class="mono">@UiFormat.Percent(m.Accuracy)<small>%</small></dd><p>@L["metric_accuracy_help"]</p></div>
+            </dl>
+            <p class="stats-note">@L["stats_note", UiFormat.Number(m.SampleCount)]</p>
+
+            @if (m.Confusion is { } cm)
+            {
+                <h2 class="section-sub">@L["model_confusion_title"]</h2>
+                <div class="confusion glass" role="table" aria-label="@L["model_confusion_title"]">
+                    <div class="cm-corner" role="presentation"></div>
+                    <div class="cm-head" role="columnheader">@L["cm_pred_normal"]</div>
+                    <div class="cm-head" role="columnheader">@L["cm_pred_pneumonia"]</div>
+
+                    <div class="cm-head" role="rowheader">@L["cm_actual_normal"]</div>
+                    <div class="cm-cell cm-good" role="cell"><span class="mono">@UiFormat.Number(cm.TrueNegative)</span><small>@L["cm_tn"]</small></div>
+                    <div class="cm-cell cm-bad" role="cell"><span class="mono">@UiFormat.Number(cm.FalsePositive)</span><small>@L["cm_fp"]</small></div>
+
+                    <div class="cm-head" role="rowheader">@L["cm_actual_pneumonia"]</div>
+                    <div class="cm-cell cm-bad cm-critical" role="cell"><span class="mono">@UiFormat.Number(cm.FalseNegative)</span><small>@L["cm_fn"]</small></div>
+                    <div class="cm-cell cm-good" role="cell"><span class="mono">@UiFormat.Number(cm.TruePositive)</span><small>@L["cm_tp"]</small></div>
+                </div>
+            }
+        }
+
+        <h2 class="section-sub">@L["model_details_title"]</h2>
+        <dl class="details glass">
+            <div><dt>@L["model_version"]</dt><dd class="mono">@info.Version</dd></div>
+            @if (!string.IsNullOrEmpty(info.Backbone))
+            {
+                <div><dt>@L["model_backbone"]</dt><dd class="mono">@info.Backbone</dd></div>
+            }
+            @if (info.Parameters > 0)
+            {
+                <div><dt>@L["model_params"]</dt><dd class="mono">@UiFormat.Number(info.Parameters)</dd></div>
+            }
+            @if (info.InputShape.Count > 0)
+            {
+                <div><dt>@L["model_input"]</dt><dd class="mono" dir="ltr">@string.Join(" × ", info.InputShape)</dd></div>
+            }
+            <div><dt>@L["model_threshold"]</dt><dd class="mono">@UiFormat.Percent(info.Threshold, 1)%</dd></div>
+            @if (!string.IsNullOrEmpty(info.ThresholdPolicy))
+            {
+                <div><dt>@L["model_threshold_policy"]</dt><dd dir="ltr" class="mono small">@info.ThresholdPolicy</dd></div>
+            }
+            @if (info.TrainCount > 0)
+            {
+                <div><dt>@L["model_split"]</dt><dd class="mono" dir="ltr">@UiFormat.Number(info.TrainCount) / @UiFormat.Number(info.ValCount) / @UiFormat.Number(info.TestCount)</dd></div>
+            }
+            @if (!string.IsNullOrEmpty(info.TrainedAt))
+            {
+                <div><dt>@L["model_trained"]</dt><dd class="mono" dir="ltr">@info.TrainedAt</dd></div>
+            }
+            @if (!string.IsNullOrEmpty(info.Dataset))
+            {
+                <div><dt>@L["model_dataset"]</dt><dd dir="ltr" class="small">@info.Dataset</dd></div>
+            }
+        </dl>
+
+        @if (info.Detector is { } det)
+        {
+            <h2 class="section-sub">@L["detector_title"]</h2>
+            <dl class="details glass" data-detector-card>
+                <div>
+                    <dt>@L["detector_status"]</dt>
+                    <dd>
+                        @if (det.IsAvailable)
+                        {
+                            <span class="badge badge-teal">@L["detector_available"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-amber">@L["detector_unavailable"]</span>
+                        }
+                    </dd>
+                </div>
+                @if (!string.IsNullOrEmpty(det.Architecture))
+                {
+                    <div><dt>@L["detector_arch"]</dt><dd class="mono">@det.Architecture</dd></div>
+                }
+                @if (!string.IsNullOrEmpty(det.Runtime))
+                {
+                    <div><dt>@L["detector_runtime"]</dt><dd class="mono" dir="ltr">@det.Runtime</dd></div>
+                }
+                @if (!string.IsNullOrEmpty(det.Version))
+                {
+                    <div><dt>@L["detector_version"]</dt><dd class="mono">@det.Version</dd></div>
+                }
+                @if (det.ImgSize > 0)
+                {
+                    <div><dt>@L["detector_input"]</dt><dd class="mono" dir="ltr">@det.ImgSize × @det.ImgSize</dd></div>
+                }
+                <div><dt>@L["detector_conf"]</dt><dd class="mono">@UiFormat.Percent(det.ConfThreshold, 0)%</dd></div>
+                <div><dt>@L["detector_iou"]</dt><dd class="mono">@UiFormat.Percent(det.IouThreshold, 0)%</dd></div>
+                @if (det.Metrics.TryGetValue("mAP50", out var map50))
+                {
+                    <div><dt>@L["detector_map50"]</dt><dd class="mono">@UiFormat.Percent(map50)<small>%</small></dd></div>
+                }
+                @if (det.Metrics.TryGetValue("mAP50_95", out var map5095))
+                {
+                    <div><dt>@L["detector_map5095"]</dt><dd class="mono">@UiFormat.Percent(map5095)<small>%</small></dd></div>
+                }
+                @if (det.Metrics.TryGetValue("precision", out var detPrecision))
+                {
+                    <div><dt>@L["detector_precision"]</dt><dd class="mono">@UiFormat.Percent(detPrecision)<small>%</small></dd></div>
+                }
+                @if (det.Metrics.TryGetValue("recall", out var detRecall))
+                {
+                    <div><dt>@L["detector_recall"]</dt><dd class="mono">@UiFormat.Percent(detRecall)<small>%</small></dd></div>
+                }
+                @if (!string.IsNullOrEmpty(det.Dataset))
+                {
+                    <div><dt>@L["detector_dataset"]</dt><dd dir="ltr" class="small">@det.Dataset</dd></div>
+                }
+                @if (!string.IsNullOrEmpty(det.TrainedAt))
+                {
+                    <div><dt>@L["detector_trained"]</dt><dd class="mono" dir="ltr">@det.TrainedAt</dd></div>
+                }
+            </dl>
+            <p class="stats-note">@L["detector_note"]</p>
+            @if (det.Limitations.Count > 0)
+            {
+                <h3 class="section-sub">@L["detector_limits_title"]</h3>
+                <ul class="checks limits glass" dir="ltr">
+                    @foreach (var item in det.Limitations)
+                    {
+                        <li>@item</li>
+                    }
+                </ul>
+            }
+        }
+
+        @if (info.Limitations.Count > 0)
+        {
+            <h2 class="section-sub">@L["model_limits_title"]</h2>
+            <ul class="checks limits glass" dir="ltr">
+                @foreach (var item in info.Limitations)
+                {
+                    <li>@item</li>
+                }
+            </ul>
+        }
+    }
+
+    <partial name="_Disclaimer" />
+</section>

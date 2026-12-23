@@ -1,0 +1,10 @@
+# Nafas - ML training dependencies
+# Colab already ships TensorFlow; locally on Linux/WSL2 with an NVIDIA GPU use:
+#   pip install "tensorflow[and-cuda]>=2.16"
+tensorflow>=2.16
+numpy
+pandas
+scikit-learn>=1.3
+opencv-python-headless
+matplotlib
+kagglehub

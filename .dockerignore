@@ -1,0 +1,36 @@
+# Root .dockerignore: build context of the WEB image (web-app/Dockerfile, Railway Root Directory "/").
+# The AI service has its own ai-service/.dockerignore (its Root Directory is ai-service/).
+
+# Other services, training and documentation never belong in the web image
+ai-service
+ml
+docs
+nafas-pneumonia-detection-pack
+nafas_upgrade_pack
+*.ps1
+README.md
+RAILWAY_DEPLOY.md
+
+# Weights, medical data and archives
+**/*.keras
+**/*.onnx
+**/*.pt
+**/*.dcm
+**/*.zip
+**/artifacts
+**/dataset
+**/uploads
+**/kaggle.json
+
+# Local state, build output, secrets
+**/bin
+**/obj
+**/.vs
+**/*.user
+**/App_Data
+**/.git
+**/.env*
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules

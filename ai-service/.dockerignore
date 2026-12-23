@@ -1,0 +1,18 @@
+# Build context = ai-service/ (Railway Root Directory). Keeps secrets, weights and training data out of the image.
+**/*.keras
+**/*.onnx
+**/*.pt
+**/*.dcm
+**/*.zip
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.git
+**/.env*
+**/node_modules
+**/artifacts
+**/models
+**/dataset
+**/uploads
+**/kaggle.json
+tests

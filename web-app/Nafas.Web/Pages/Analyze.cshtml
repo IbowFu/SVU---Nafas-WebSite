@@ -1,0 +1,69 @@
+@page
+@model AnalyzeModel
+@{
+    ViewData["Title"] = L["analyze_title"].Value;
+    ViewData["Page"] = "analyze";
+}
+
+<section class="page-head container">
+    <p class="eyebrow">@L["analyze_eyebrow"]</p>
+    <h1>@L["analyze_title"]</h1>
+    <p class="lead">@L["analyze_lead"]</p>
+</section>
+
+<section class="container analyze-grid">
+    <form id="analyze-form" method="post" enctype="multipart/form-data" class="lightbox glass" data-analyze-form data-max-mb="@Model.MaxMb" novalidate>
+        <div class="lightbox-frame" data-dropzone>
+            <input type="file" id="file-input" name="file" accept="image/jpeg,image/png" class="visually-hidden" aria-describedby="file-hint" data-file-input />
+
+            <label for="file-input" class="dropzone" data-drop-label>
+                <svg class="dz-icon" viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" focusable="false">
+                    <path d="M24 32V10M24 10l-8 8M24 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 30v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="dz-title">@L["analyze_drop_title"]</span>
+                <span class="dz-hint" id="file-hint">@L["analyze_drop_hint", Model.MaxMb]</span>
+                <span class="btn btn-ghost btn-sm">@L["analyze_choose"]</span>
+            </label>
+
+            <div class="preview" hidden data-preview>
+                <img alt="@L["analyze_preview_alt"]" data-preview-img />
+                <div class="scan-line" aria-hidden="true" data-scan-line></div>
+                <div class="scan-grid" aria-hidden="true"></div>
+            </div>
+        </div>
+
+        <div class="status" role="status" aria-live="polite" data-status hidden>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-status-text></span>
+        </div>
+        <div class="progress" aria-hidden="true" data-progress hidden><span data-progress-bar></span></div>
+
+        <label class="check">
+            <input type="checkbox" name="confirm" value="true" data-confirm />
+            <span>@L["analyze_confirm"]</span>
+        </label>
+
+        <div class="form-actions">
+            <button class="btn btn-primary btn-lg" type="submit" data-submit disabled>@L["analyze_submit"]</button>
+            <button class="btn btn-ghost" type="button" data-reset hidden>@L["analyze_change"]</button>
+        </div>
+
+        <p class="form-error" role="alert" data-error @(Model.ErrorMessage is null ? "hidden" : null)>@Model.ErrorMessage</p>
+    </form>
+
+    <aside class="tips glass">
+        <h2>@L["tips_title"]</h2>
+        <ul class="checks">
+            <li>@L["tip_1"]</li>
+            <li>@L["tip_2"]</li>
+            <li>@L["tip_3"]</li>
+            <li>@L["tip_4"]</li>
+        </ul>
+        <partial name="_Disclaimer" />
+    </aside>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/analyze.js" asp-append-version="true"></script>
+}

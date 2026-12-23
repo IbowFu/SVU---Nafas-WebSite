@@ -1,0 +1,77 @@
+@page
+@model HistoryModel
+@{
+    ViewData["Title"] = L["history_title"].Value;
+    ViewData["Page"] = "history";
+}
+
+<section class="page-head container">
+    <p class="eyebrow">@L["history_eyebrow"]</p>
+    <h1>@L["history_title"]</h1>
+    <p class="lead">@L["history_lead"]</p>
+</section>
+
+<section class="container history" data-history data-endpoint="@Url.Page("/History")">
+    <noscript><p class="notice">@L["history_noscript"]</p></noscript>
+
+    <div class="history-stats">
+        <div class="chart-card glass" data-chart-donut aria-live="polite">
+            <h2 class="card-title">@L["history_chart_split"]</h2>
+            <div class="chart-body"><div class="skeleton skeleton-donut"></div></div>
+        </div>
+        <div class="chart-card glass chart-wide" data-chart-bars aria-live="polite">
+            <h2 class="card-title">@L["history_chart_30d"]</h2>
+            <div class="chart-body"><div class="skeleton skeleton-bars"></div></div>
+        </div>
+        <div class="chart-card glass kpis" data-kpis>
+            <div><span class="kpi-label">@L["history_kpi_total"]</span><span class="kpi-value mono" data-kpi="total">–</span></div>
+            <div><span class="kpi-label">@L["history_kpi_pneumonia"]</span><span class="kpi-value mono" data-kpi="pneumonia">–</span></div>
+            <div><span class="kpi-label">@L["history_kpi_avg"]</span><span class="kpi-value mono" data-kpi="avg">–</span></div>
+        </div>
+    </div>
+
+    <form class="filters glass" role="search" data-filters>
+        <div class="field grow">
+            <label for="f-q">@L["history_search"]</label>
+            <input id="f-q" name="q" type="search" inputmode="search" autocomplete="off" placeholder="NF-…" dir="ltr" data-filter-q />
+        </div>
+        <fieldset class="chips" data-filter-verdict>
+            <legend class="visually-hidden">@L["history_filter_verdict"]</legend>
+            <label class="chip"><input type="radio" name="verdict" value="" checked /><span>@L["history_all"]</span></label>
+            <label class="chip"><input type="radio" name="verdict" value="pneumonia" /><span>@L["history_pneumonia"]</span></label>
+            <label class="chip"><input type="radio" name="verdict" value="normal" /><span>@L["history_normal"]</span></label>
+        </fieldset>
+        <div class="field">
+            <label for="f-from">@L["history_from"]</label>
+            <input id="f-from" name="from" type="date" dir="ltr" data-filter-from />
+        </div>
+        <div class="field">
+            <label for="f-to">@L["history_to"]</label>
+            <input id="f-to" name="to" type="date" dir="ltr" data-filter-to />
+        </div>
+    </form>
+
+    <div class="cards-grid" data-list aria-live="polite" aria-busy="true">
+        @for (var i = 0; i < 6; i++)
+        {
+            <div class="skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-thumb"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line short"></div>
+            </div>
+        }
+    </div>
+
+    <p class="empty glass" data-empty hidden>
+        <strong>@L["history_empty_title"]</strong>
+        <span>@L["history_empty_text"]</span>
+        <a class="btn btn-primary btn-sm" asp-page="/Analyze">@L["nav_analyze"]</a>
+    </p>
+    <div class="more-wrap"><button type="button" class="btn btn-ghost" data-more hidden>@L["history_more"]</button></div>
+
+    <partial name="_Disclaimer" />
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/history.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Nafas.Web</RootNamespace>
+    <AssemblyName>Nafas.Web</AssemblyName>
+    <UserSecretsId>nafas-web-2026</UserSecretsId>
+    <GenerateSatelliteAssembliesForCulture>true</GenerateSatelliteAssembliesForCulture>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nafas.Application\Nafas.Application.csproj" />
+    <ProjectReference Include="..\Nafas.Infrastructure\Nafas.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Client build sources are not part of the published site -->
+    <Content Remove="ClientSrc\**" />
+    <None Include="ClientSrc\**" />
+  </ItemGroup>
+</Project>

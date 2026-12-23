@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="brand_name" xml:space="preserve"><value>نَفَس</value></data>
+  <data name="skip_to_content" xml:space="preserve"><value>انتقل إلى المحتوى</value></data>
+  <data name="meta_description" xml:space="preserve"><value>نَفَس: أداة دعم قرار تكشف مؤشرات الالتهاب الرئوي في صور أشعة الصدر، مع خريطة حرارية تشرح النتيجة. ليست تشخيصاً طبياً.</value></data>
+  <data name="nav_main" xml:space="preserve"><value>التنقل الرئيسي</value></data>
+  <data name="nav_footer" xml:space="preserve"><value>روابط التذييل</value></data>
+  <data name="nav_menu" xml:space="preserve"><value>القائمة</value></data>
+  <data name="nav_home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="nav_analyze" xml:space="preserve"><value>تحليل</value></data>
+  <data name="nav_history" xml:space="preserve"><value>السجل</value></data>
+  <data name="nav_model" xml:space="preserve"><value>النموذج</value></data>
+  <data name="nav_about" xml:space="preserve"><value>عن المشروع</value></data>
+  <data name="nav_admin" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="nav_login" xml:space="preserve"><value>دخول</value></data>
+  <data name="nav_register" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="nav_logout" xml:space="preserve"><value>خروج</value></data>
+  <data name="theme_toggle" xml:space="preserve"><value>تبديل الوضع الداكن والفاتح</value></data>
+  <data name="footer_tagline" xml:space="preserve"><value>دعم قرار سريري بالذكاء الاصطناعي لقراءة أشعة الصدر.</value></data>
+  <data name="disclaimer" xml:space="preserve"><value>أداة دعم قرار، وليست تشخيصاً طبياً.</value></data>
+  <data name="disclaimer_extra" xml:space="preserve"><value>دُرّب النموذج على صور أطفال من مركز واحد، ولا يغني عن الفحص السريري ورأي الطبيب المختص.</value></data>
+  <data name="hero_eyebrow" xml:space="preserve"><value>دعم قرار سريري بالذكاء الاصطناعي</value></data>
+  <data name="hero_title" xml:space="preserve"><value>نَفَسٌ أوضح، وقرارٌ أهدأ</value></data>
+  <data name="hero_lead" xml:space="preserve"><value>ارفع صورة أشعة صدر، فيُظهر نَفَس على خريطة حرارية المناطق التي أثارت الاشتباه بالتهاب رئوي. ترى ما رآه النموذج، ثم تقرّر أنت.</value></data>
+  <data name="hero_cta" xml:space="preserve"><value>حلّل صورة الآن</value></data>
+  <data name="hero_secondary" xml:space="preserve"><value>كيف يعمل؟</value></data>
+  <data name="how_eyebrow" xml:space="preserve"><value>ثلاث خطوات</value></data>
+  <data name="how_title" xml:space="preserve"><value>من الصورة إلى الفهم في ثوانٍ</value></data>
+  <data name="how_1_title" xml:space="preserve"><value>ارفع الصورة</value></data>
+  <data name="how_1_text" xml:space="preserve"><value>ملف JPEG أو PNG من جهازك. نتحقق من نوعه الفعلي ونزيل بياناته الوصفية (EXIF) قبل أي معالجة.</value></data>
+  <data name="how_2_title" xml:space="preserve"><value>يقرؤها النموذج</value></data>
+  <data name="how_2_text" xml:space="preserve"><value>شبكة عصبية (DenseNet121) تحلّل الصورة وتخرج بمؤشر التهاب رئوي مع خريطة Grad-CAM.</value></data>
+  <data name="how_3_title" xml:space="preserve"><value>اقرأ النتيجة بوضوح</value></data>
+  <data name="how_3_text" xml:space="preserve"><value>قارن الصورة الأصلية بالخريطة الحرارية، ونزّل تقريراً PDF بالعربية أو الإنجليزية.</value></data>
+  <data name="explain_eyebrow" xml:space="preserve"><value>الشفافية</value></data>
+  <data name="explain_title" xml:space="preserve"><value>ليس صندوقاً أسود</value></data>
+  <data name="explain_text" xml:space="preserve"><value>بجانب كل نتيجة تجد خريطة حرارية (Grad-CAM) تُظهر المناطق التي رفعت مؤشر الالتهاب أكثر من غيرها. ليست تحديداً لموضع المرض، لكنها تتيح لك أن تتحقق: هل نظر النموذج إلى الرئتين أم إلى شيء آخر؟</value></data>
+  <data name="explain_point_1" xml:space="preserve"><value>تفسير بصري لكل نتيجة</value></data>
+  <data name="explain_point_2" xml:space="preserve"><value>تنبيه حين تقترب النتيجة من حدّ القرار</value></data>
+  <data name="explain_point_3" xml:space="preserve"><value>مقاييس الأداء الحقيقية معروضة بصراحة في صفحة النموذج</value></data>
+  <data name="explain_figure_alt" xml:space="preserve"><value>رسم توضيحي لرئتين مع خريطة حرارية</value></data>
+  <data name="explain_figure_caption" xml:space="preserve"><value>رسم توضيحي، وليس صورة أشعة حقيقية.</value></data>
+  <data name="values_eyebrow" xml:space="preserve"><value>مبادئنا</value></data>
+  <data name="values_title" xml:space="preserve"><value>ثلاثة التزامات</value></data>
+  <data name="value_1_title" xml:space="preserve"><value>الاستدعاء قبل كل شيء</value></data>
+  <data name="value_1_text" xml:space="preserve"><value>ضُبط حدّ القرار ليلتقط أكبر عدد من حالات الالتهاب، ولو كلّف ذلك بعض الإنذارات الكاذبة. تفويت المرض أخطر.</value></data>
+  <data name="value_2_title" xml:space="preserve"><value>خصوصية بالتصميم</value></data>
+  <data name="value_2_text" xml:space="preserve"><value>لا أسماء ولا أرقام مرضى. رمز التقرير عشوائي مجهول، وتُحذف بيانات EXIF من كل صورة. كل مستخدم يرى سجلّه وحده.</value></data>
+  <data name="value_3_title" xml:space="preserve"><value>القرار قرارك</value></data>
+  <data name="value_3_text" xml:space="preserve"><value>أداة دعم قرار وليست تشخيصاً. يظهر هذا التنبيه في كل موضع تظهر فيه نتيجة.</value></data>
+  <data name="stats_eyebrow" xml:space="preserve"><value>أرقام حقيقية</value></data>
+  <data name="stats_title" xml:space="preserve"><value>أداء النموذج على صور لم يرها</value></data>
+  <data name="stats_note" xml:space="preserve"><value>قِيست هذه الأرقام على {0} صورة اختبار لم يرها النموذج أثناء التدريب، وهي صور أطفال من مركز واحد. لا تعني أن الأداء نفسه سيتكرر مع مرضى أو أجهزة أخرى.</value></data>
+  <data name="cta_title" xml:space="preserve"><value>جرّب نَفَس على صورة</value></data>
+  <data name="cta_text" xml:space="preserve"><value>أنشئ حسابك وابدأ خلال دقيقة.</value></data>
+  <data name="metric_recall" xml:space="preserve"><value>الاستدعاء (Recall)</value></data>
+  <data name="metric_recall_help" xml:space="preserve"><value>من كل 100 حالة التهاب حقيقية، كم حالة التقطها النموذج. هو الأهم هنا لأن تفويت المرض أخطر من الإنذار الكاذب.</value></data>
+  <data name="metric_specificity" xml:space="preserve"><value>النوعية (Specificity)</value></data>
+  <data name="metric_specificity_help" xml:space="preserve"><value>من كل 100 صورة سليمة، كم صورة صنّفها النموذج سليمة.</value></data>
+  <data name="metric_precision" xml:space="preserve"><value>الدقة الموجبة (Precision)</value></data>
+  <data name="metric_precision_help" xml:space="preserve"><value>حين يقول النموذج «التهاب»، كم مرة يكون محقاً.</value></data>
+  <data name="metric_f1" xml:space="preserve"><value>مقياس F1</value></data>
+  <data name="metric_f1_help" xml:space="preserve"><value>توازن بين الدقة الموجبة والاستدعاء في رقم واحد.</value></data>
+  <data name="metric_auc" xml:space="preserve"><value>ROC-AUC</value></data>
+  <data name="metric_auc_help" xml:space="preserve"><value>قدرة النموذج على الفصل بين الحالتين بغضّ النظر عن حدّ القرار. 1.000 مثالي و0.500 كالتخمين.</value></data>
+  <data name="metric_accuracy" xml:space="preserve"><value>الدقة الكلية (Accuracy)</value></data>
+  <data name="metric_accuracy_help" xml:space="preserve"><value>نسبة التصنيفات الصحيحة من الإجمالي. قد تُضلِّل حين تختلف أعداد الفئتين.</value></data>
+  <data name="analyze_eyebrow" xml:space="preserve"><value>تحليل جديد</value></data>
+  <data name="analyze_title" xml:space="preserve"><value>ارفع صورة أشعة الصدر</value></data>
+  <data name="analyze_lead" xml:space="preserve"><value>اسحب الصورة إلى صندوق الإضاءة أو اخترها من جهازك. لا ترفع أي صورة تحمل بيانات تعريفية بالمريض.</value></data>
+  <data name="analyze_drop_title" xml:space="preserve"><value>اسحب الصورة هنا</value></data>
+  <data name="analyze_drop_hint" xml:space="preserve"><value>JPEG أو PNG، حتى {0} ميغابايت</value></data>
+  <data name="analyze_choose" xml:space="preserve"><value>اختر ملفاً</value></data>
+  <data name="analyze_preview_alt" xml:space="preserve"><value>معاينة الصورة المرفوعة</value></data>
+  <data name="analyze_confirm" xml:space="preserve"><value>أؤكد أن الصورة لا تحتوي أي بيانات تعريفية بالمريض (اسم أو رقم أو تاريخ ميلاد).</value></data>
+  <data name="analyze_submit" xml:space="preserve"><value>ابدأ التحليل</value></data>
+  <data name="analyze_change" xml:space="preserve"><value>تغيير الصورة</value></data>
+  <data name="tips_title" xml:space="preserve"><value>لنتيجة أفضل</value></data>
+  <data name="tip_1" xml:space="preserve"><value>استخدم صورة أشعة صدر أمامية واضحة (PA أو AP).</value></data>
+  <data name="tip_2" xml:space="preserve"><value>النموذج دُرّب على صور أطفال، فلا تعتمد عليه مع البالغين.</value></data>
+  <data name="tip_3" xml:space="preserve"><value>لا تلتقط صورة لشاشة أو لفيلم مطبوع.</value></data>
+  <data name="tip_4" xml:space="preserve"><value>تجنّب الصور الملوّنة أو المقصوصة بشدة.</value></data>
+  <data name="err_empty_file" xml:space="preserve"><value>الملف فارغ.</value></data>
+  <data name="err_file_too_large" xml:space="preserve"><value>حجم الملف أكبر من المسموح.</value></data>
+  <data name="err_unsupported_media_type" xml:space="preserve"><value>الملف ليس صورة JPEG أو PNG صالحة.</value></data>
+  <data name="err_invalid_image" xml:space="preserve"><value>الصورة تالفة أو غير مكتملة.</value></data>
+  <data name="err_image_too_small" xml:space="preserve"><value>الصورة صغيرة جداً. الحد الأدنى 128 بكسل للضلع الأقصر.</value></data>
+  <data name="err_image_dimensions_too_large" xml:space="preserve"><value>أبعاد الصورة كبيرة جداً.</value></data>
+  <data name="err_not_grayscale" xml:space="preserve"><value>الصورة ملوّنة، والمتوقع صورة أشعة بتدرجات الرمادي.</value></data>
+  <data name="err_ai_unavailable" xml:space="preserve"><value>خدمة التحليل غير متاحة الآن. حاول بعد قليل.</value></data>
+  <data name="err_ai_bad_response" xml:space="preserve"><value>وصلت من خدمة التحليل استجابة غير صالحة. حاول مرة أخرى.</value></data>
+  <data name="err_unknown" xml:space="preserve"><value>حدث خطأ غير متوقع.</value></data>
+  <data name="err_confirm_required" xml:space="preserve"><value>أكّد أن الصورة لا تحتوي بيانات تعريفية بالمريض.</value></data>
+  <data name="result_title" xml:space="preserve"><value>نتيجة التحليل</value></data>
+  <data name="result_eyebrow" xml:space="preserve"><value>تقرير</value></data>
+  <data name="verdict_pneumonia" xml:space="preserve"><value>التهاب رئوي مُحتمل</value></data>
+  <data name="verdict_normal" xml:space="preserve"><value>لا مؤشرات التهاب رئوي</value></data>
+  <data name="result_borderline" xml:space="preserve"><value>النتيجة قريبة من حدّ القرار، فراجعها بعناية</value></data>
+  <data name="result_compare_label" xml:space="preserve"><value>مقارنة بين الصورة الأصلية والخريطة الحرارية</value></data>
+  <data name="result_original" xml:space="preserve"><value>الأصلية</value></data>
+  <data name="result_heatmap" xml:space="preserve"><value>الخريطة الحرارية</value></data>
+  <data name="result_original_alt" xml:space="preserve"><value>صورة الأشعة الأصلية</value></data>
+  <data name="result_heatmap_alt" xml:space="preserve"><value>خريطة Grad-CAM الحرارية فوق الصورة</value></data>
+  <data name="result_slider_label" xml:space="preserve"><value>اسحب لمقارنة الصورة الأصلية بالخريطة الحرارية</value></data>
+  <data name="result_heatmap_caption" xml:space="preserve"><value>المناطق الدافئة (الحمراء والصفراء) هي الأكثر تأثيراً في مؤشر الالتهاب. هذا تفسير لسلوك النموذج، وليس تحديداً لموضع المرض.</value></data>
+  <data name="result_indicator" xml:space="preserve"><value>مؤشر الالتهاب</value></data>
+  <data name="result_threshold_mark" xml:space="preserve"><value>العلامة = حدّ القرار</value></data>
+  <data name="result_confidence" xml:space="preserve"><value>ثقة التصنيف</value></data>
+  <data name="result_threshold" xml:space="preserve"><value>حدّ القرار</value></data>
+  <data name="result_time" xml:space="preserve"><value>زمن التحليل</value></data>
+  <data name="result_model" xml:space="preserve"><value>إصدار النموذج</value></data>
+  <data name="result_date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="result_explain_title" xml:space="preserve"><value>ماذا تعني النتيجة؟</value></data>
+  <data name="result_explain_pneumonia" xml:space="preserve"><value>رصد النموذج أنماطاً في الصورة تشبه ما يظهر عادةً في حالات الالتهاب الرئوي. هذه النتيجة لا تؤكد الإصابة، وتحتاج إلى مراجعة طبيب مختص وربطها بالأعراض والفحص السريري.</value></data>
+  <data name="result_explain_normal" xml:space="preserve"><value>لم يرصد النموذج أنماطاً كافية تشبه الالتهاب الرئوي. غياب المؤشرات لا ينفي المرض، وإن استمرت الأعراض فالمراجعة الطبية ضرورية.</value></data>
+  <data name="result_explain_borderline" xml:space="preserve"><value>لأن النتيجة قريبة من حدّ القرار، فهي أقل حسماً من المعتاد. يُنصح بمراجعتها بعناية خاصة.</value></data>
+  <data name="result_pdf" xml:space="preserve"><value>تنزيل التقرير PDF</value></data>
+  <data name="result_pdf_other_en" xml:space="preserve"><value>PDF بالإنجليزية</value></data>
+  <data name="result_pdf_other_ar" xml:space="preserve"><value>PDF بالعربية</value></data>
+  <data name="result_new" xml:space="preserve"><value>تحليل جديد</value></data>
+  <data name="result_delete" xml:space="preserve"><value>حذف هذا التحليل</value></data>
+  <data name="js_confirm_delete" xml:space="preserve"><value>هل تريد حذف هذا التحليل نهائياً؟ لا يمكن التراجع.</value></data>
+  <data name="history_eyebrow" xml:space="preserve"><value>سجلّك</value></data>
+  <data name="history_title" xml:space="preserve"><value>سجل التحاليل</value></data>
+  <data name="history_lead" xml:space="preserve"><value>كل تحاليلك في مكان واحد، وهي ظاهرة لك وحدك.</value></data>
+  <data name="history_noscript" xml:space="preserve"><value>يحتاج السجل إلى تفعيل JavaScript.</value></data>
+  <data name="history_chart_split" xml:space="preserve"><value>التوزيع</value></data>
+  <data name="history_chart_30d" xml:space="preserve"><value>آخر 30 يوماً</value></data>
+  <data name="history_kpi_total" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="history_kpi_pneumonia" xml:space="preserve"><value>التهاب مُحتمل</value></data>
+  <data name="history_kpi_avg" xml:space="preserve"><value>متوسط ثقة التصنيف</value></data>
+  <data name="history_search" xml:space="preserve"><value>ابحث برمز التقرير</value></data>
+  <data name="history_filter_verdict" xml:space="preserve"><value>تصفية حسب النتيجة</value></data>
+  <data name="history_all" xml:space="preserve"><value>الكل</value></data>
+  <data name="history_pneumonia" xml:space="preserve"><value>التهاب</value></data>
+  <data name="history_normal" xml:space="preserve"><value>سليم</value></data>
+  <data name="history_from" xml:space="preserve"><value>من تاريخ</value></data>
+  <data name="history_to" xml:space="preserve"><value>إلى تاريخ</value></data>
+  <data name="history_empty_title" xml:space="preserve"><value>لا توجد نتائج</value></data>
+  <data name="history_empty_text" xml:space="preserve"><value>لم نجد تحاليل مطابقة. ابدأ تحليلاً جديداً.</value></data>
+  <data name="history_more" xml:space="preserve"><value>عرض المزيد</value></data>
+  <data name="model_eyebrow" xml:space="preserve"><value>الشفافية</value></data>
+  <data name="model_title" xml:space="preserve"><value>عن النموذج</value></data>
+  <data name="model_lead" xml:space="preserve"><value>كل ما تحتاجه لتحكم على النموذج بنفسك: مقاييسه الحقيقية وحدوده وكيف دُرّب.</value></data>
+  <data name="model_unavailable_title" xml:space="preserve"><value>معلومات النموذج غير متاحة الآن</value></data>
+  <data name="model_unavailable_text" xml:space="preserve"><value>تعذّر الوصول إلى خدمة التحليل. تأكد من تشغيلها ثم أعد المحاولة.</value></data>
+  <data name="model_retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="model_population_title" xml:space="preserve"><value>نطاق صلاحية النموذج</value></data>
+  <data name="model_population_text" xml:space="preserve"><value>دُرّب على صور أشعة صدر لأطفال (نحو 1-5 سنوات) من مركز واحد. لم يُتحقّق منه على البالغين أو على أجهزة أخرى، فلا تعمّم نتائجه خارج هذا النطاق.</value></data>
+  <data name="model_metrics_title" xml:space="preserve"><value>مقاييس الأداء (مجموعة الاختبار)</value></data>
+  <data name="model_confusion_title" xml:space="preserve"><value>مصفوفة الالتباس</value></data>
+  <data name="cm_pred_normal" xml:space="preserve"><value>تنبّأ: سليم</value></data>
+  <data name="cm_pred_pneumonia" xml:space="preserve"><value>تنبّأ: التهاب</value></data>
+  <data name="cm_actual_normal" xml:space="preserve"><value>الحقيقة: سليم</value></data>
+  <data name="cm_actual_pneumonia" xml:space="preserve"><value>الحقيقة: التهاب</value></data>
+  <data name="cm_tn" xml:space="preserve"><value>سليمة صحيحاً</value></data>
+  <data name="cm_fp" xml:space="preserve"><value>إنذار كاذب</value></data>
+  <data name="cm_fn" xml:space="preserve"><value>التهاب فائت</value></data>
+  <data name="cm_tp" xml:space="preserve"><value>التهاب مكتشَف</value></data>
+  <data name="model_details_title" xml:space="preserve"><value>تفاصيل تقنية</value></data>
+  <data name="model_version" xml:space="preserve"><value>إصدار النموذج</value></data>
+  <data name="model_backbone" xml:space="preserve"><value>البنية</value></data>
+  <data name="model_params" xml:space="preserve"><value>عدد المعاملات</value></data>
+  <data name="model_input" xml:space="preserve"><value>حجم الإدخال</value></data>
+  <data name="model_threshold" xml:space="preserve"><value>حدّ القرار</value></data>
+  <data name="model_threshold_policy" xml:space="preserve"><value>سياسة اختيار الحد</value></data>
+  <data name="model_split" xml:space="preserve"><value>تقسيم البيانات (تدريب / تحقق / اختبار)</value></data>
+  <data name="model_trained" xml:space="preserve"><value>تاريخ التدريب</value></data>
+  <data name="model_dataset" xml:space="preserve"><value>البيانات</value></data>
+  <data name="model_limits_title" xml:space="preserve"><value>حدود النموذج</value></data>
+  <data name="about_eyebrow" xml:space="preserve"><value>عن المشروع</value></data>
+  <data name="about_title" xml:space="preserve"><value>نَفَس</value></data>
+  <data name="about_lead" xml:space="preserve"><value>مشروع تخرّج يبني أداةً تدعم قراءة صور أشعة الصدر، وتشرح نتيجتها بدل أن تكتفي بإصدارها.</value></data>
+  <data name="about_mission_title" xml:space="preserve"><value>لماذا نَفَس؟</value></data>
+  <data name="about_mission_text" xml:space="preserve"><value>الالتهاب الرئوي من أبرز أسباب وفيات الأطفال دون الخامسة، وقراءة الأشعة تحتاج خبرة قد لا تتوافر في كل مكان. نَفَس لا يحلّ محل الطبيب؛ هو رأيٌ ثانٍ سريع ومفسَّر يلفت الانتباه إلى الصور التي تستحق نظرة أدق.</value></data>
+  <data name="about_how_title" xml:space="preserve"><value>كيف يعمل؟</value></data>
+  <data name="about_how_1" xml:space="preserve"><value>تُرفع الصورة وتُنظَّف: نتحقق من نوعها الفعلي ونزيل بياناتها الوصفية.</value></data>
+  <data name="about_how_2" xml:space="preserve"><value>تعبر شبكة DenseNet121 المدرَّبة بالتعلّم النقلي على صور أشعة الصدر.</value></data>
+  <data name="about_how_3" xml:space="preserve"><value>يخرج مؤشر التهاب رئوي، يُقارَن بحدّ قرار اختير ليُعظّم الاستدعاء.</value></data>
+  <data name="about_how_4" xml:space="preserve"><value>تُرسم خريطة Grad-CAM لتفسّر ما رآه النموذج، وتُحفظ النتيجة في سجلّك.</value></data>
+  <data name="about_limits_title" xml:space="preserve"><value>حدود ينبغي أن تعرفها</value></data>
+  <data name="about_limit_1" xml:space="preserve"><value>دُرّب على صور أطفال من مركز واحد، فلا يُعتمد على أدائه مع البالغين.</value></data>
+  <data name="about_limit_2" xml:space="preserve"><value>قد يخطئ: إنذارات كاذبة، والأخطر حالات فائتة.</value></data>
+  <data name="about_limit_3" xml:space="preserve"><value>الخريطة الحرارية تفسّر النموذج ولا تحدّد موضع المرض.</value></data>
+  <data name="about_limit_4" xml:space="preserve"><value>لا يغني عن الفحص السريري ولا عن رأي الطبيب المختص.</value></data>
+  <data name="about_privacy_title" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="about_privacy_text" xml:space="preserve"><value>لا نطلب ولا نخزّن أي بيانات تعريفية بالمريض. تُعاد ترميز كل صورة لحذف بياناتها الوصفية، ويرى كل مستخدم سجلّه وحده. حتى مدير النظام لا يتصفح صور الآخرين.</value></data>
+  <data name="about_brand_title" xml:space="preserve"><value>معنى الشعار</value></data>
+  <data name="about_brand_text" xml:space="preserve"><value>رئتان تتنفسان بالضوء: يمنى خضراء ويسرى حمراء. هي فكرة المشروع كلها: أداة تساعد الطبيب على التمييز بين ما هو سليم وما يستحق الانتباه، ثم تترك له القرار.</value></data>
+  <data name="about_brand_green" xml:space="preserve"><value>الرئة الخضراء المشعة: السليم والمطمئن.</value></data>
+  <data name="about_brand_red" xml:space="preserve"><value>الرئة الحمراء المشعة: ما يستحق المراجعة والانتباه.</value></data>
+  <data name="about_brand_steth" xml:space="preserve"><value>السماعة: الطبيب الذي يُصغي ويقرّر. النظام يساعده ولا يحلّ محلّه.</value></data>
+  <data name="about_brand_thread" xml:space="preserve"><value>الخيط: يصل اسم المشروع بالرئتين، ويرمز للربط بين الذكاء الاصطناعي والطبيب.</value></data>
+  <data name="about_tech_title" xml:space="preserve"><value>التقنيات</value></data>
+  <data name="login_title" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="login_lead" xml:space="preserve"><value>ادخل إلى حسابك لتحليل الصور ومراجعة سجلّك.</value></data>
+  <data name="login_invalid" xml:space="preserve"><value>البريد أو كلمة المرور غير صحيحة.</value></data>
+  <data name="login_locked" xml:space="preserve"><value>أُوقف الدخول مؤقتاً بسبب محاولات كثيرة. حاول بعد قليل.</value></data>
+  <data name="login_remember" xml:space="preserve"><value>تذكّرني</value></data>
+  <data name="login_submit" xml:space="preserve"><value>دخول</value></data>
+  <data name="login_no_account" xml:space="preserve"><value>ليس لديك حساب؟</value></data>
+  <data name="register_title" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="register_lead" xml:space="preserve"><value>اختر صفتك. الحساب شخصي، ولا يرى سجلّك أحد غيرك.</value></data>
+  <data name="register_password_hint" xml:space="preserve"><value>8 أحرف على الأقل وتحتوي رقماً.</value></data>
+  <data name="register_submit" xml:space="preserve"><value>أنشئ الحساب</value></data>
+  <data name="register_have_account" xml:space="preserve"><value>لديك حساب؟</value></data>
+  <data name="role_doctor" xml:space="preserve"><value>طبيب</value></data>
+  <data name="role_student" xml:space="preserve"><value>طالب</value></data>
+  <data name="role_admin" xml:space="preserve"><value>مدير</value></data>
+  <data name="field_name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="field_email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="field_password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="field_confirm_password" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="field_role" xml:space="preserve"><value>الصفة</value></data>
+  <data name="val_required" xml:space="preserve"><value>{0} مطلوب.</value></data>
+  <data name="val_email" xml:space="preserve"><value>صيغة {0} غير صحيحة.</value></data>
+  <data name="val_maxlen" xml:space="preserve"><value>{0} يجب ألا يتجاوز {1} حرفاً.</value></data>
+  <data name="val_compare" xml:space="preserve"><value>{0} لا تطابق {1}.</value></data>
+  <data name="val_role" xml:space="preserve"><value>اختر صفة صالحة.</value></data>
+  <data name="idErr_Default" xml:space="preserve"><value>حدث خطأ غير متوقع.</value></data>
+  <data name="idErr_DuplicateEmail" xml:space="preserve"><value>هذا البريد مسجّل من قبل.</value></data>
+  <data name="idErr_InvalidEmail" xml:space="preserve"><value>صيغة البريد الإلكتروني غير صحيحة.</value></data>
+  <data name="idErr_PasswordMismatch" xml:space="preserve"><value>كلمة المرور غير صحيحة.</value></data>
+  <data name="idErr_PasswordRequiresDigit" xml:space="preserve"><value>يجب أن تحتوي كلمة المرور رقماً واحداً على الأقل.</value></data>
+  <data name="idErr_PasswordRequiresLower" xml:space="preserve"><value>يجب أن تحتوي كلمة المرور حرفاً صغيراً واحداً على الأقل.</value></data>
+  <data name="idErr_PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>يجب أن تحتوي كلمة المرور رمزاً خاصاً واحداً على الأقل.</value></data>
+  <data name="idErr_PasswordRequiresUpper" xml:space="preserve"><value>يجب أن تحتوي كلمة المرور حرفاً كبيراً واحداً على الأقل.</value></data>
+  <data name="idErr_PasswordTooShort" xml:space="preserve"><value>كلمة المرور قصيرة، والحد الأدنى {0} أحرف.</value></data>
+  <data name="error_title" xml:space="preserve"><value>حدث خطأ</value></data>
+  <data name="error_text" xml:space="preserve"><value>تعذّر إكمال طلبك. جرّب مرة أخرى بعد قليل.</value></data>
+  <data name="error_404_title" xml:space="preserve"><value>الصفحة غير موجودة</value></data>
+  <data name="error_404_text" xml:space="preserve"><value>ربما نُقلت الصفحة أو لم تعد موجودة.</value></data>
+  <data name="error_home" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
+  <data name="denied_title" xml:space="preserve"><value>لا تملك صلاحية الدخول</value></data>
+  <data name="denied_text" xml:space="preserve"><value>هذه الصفحة مخصّصة لمن يملك صلاحية أعلى.</value></data>
+  <data name="admin_eyebrow" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="admin_title" xml:space="preserve"><value>لوحة الإدارة</value></data>
+  <data name="admin_lead" xml:space="preserve"><value>إحصاءات مجمّعة وإدارة المستخدمين.</value></data>
+  <data name="admin_total" xml:space="preserve"><value>إجمالي التحاليل</value></data>
+  <data name="admin_pneumonia" xml:space="preserve"><value>حالات التهاب مُحتمل</value></data>
+  <data name="admin_normal" xml:space="preserve"><value>حالات سليمة</value></data>
+  <data name="admin_active" xml:space="preserve"><value>مستخدمون نشطون (30 يوماً)</value></data>
+  <data name="admin_privacy_note" xml:space="preserve"><value>حمايةً للخصوصية لا تعرض هذه الصفحة صور المستخدمين ولا نتائجهم الفردية، بل أعداداً مجمّعة فقط.</value></data>
+  <data name="admin_users" xml:space="preserve"><value>المستخدمون</value></data>
+  <data name="admin_analyses" xml:space="preserve"><value>التحاليل</value></data>
+  <data name="admin_status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="admin_actions" xml:space="preserve"><value>إجراءات</value></data>
+  <data name="admin_save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="admin_saved" xml:space="preserve"><value>تم الحفظ.</value></data>
+  <data name="admin_lock" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="admin_unlock" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="admin_locked" xml:space="preserve"><value>موقوف</value></data>
+  <data name="admin_active_user" xml:space="preserve"><value>نشط</value></data>
+  <data name="admin_err_invalid_role" xml:space="preserve"><value>صفة غير صالحة.</value></data>
+  <data name="admin_err_user_not_found" xml:space="preserve"><value>المستخدم غير موجود.</value></data>
+  <data name="admin_err_cannot_demote_self" xml:space="preserve"><value>لا يمكنك إزالة صلاحية المدير عن نفسك.</value></data>
+  <data name="admin_err_last_admin" xml:space="preserve"><value>لا بد أن يبقى مدير واحد على الأقل.</value></data>
+  <data name="admin_err_update_failed" xml:space="preserve"><value>تعذّر حفظ التغيير.</value></data>
+  <data name="admin_err_cannot_lock_self" xml:space="preserve"><value>لا يمكنك إيقاف حسابك.</value></data>
+  <data name="js_err_type" xml:space="preserve"><value>اختر صورة بصيغة JPEG أو PNG.</value></data>
+  <data name="js_err_empty" xml:space="preserve"><value>الملف فارغ.</value></data>
+  <data name="js_err_size" xml:space="preserve"><value>الملف أكبر من {max} ميغابايت.</value></data>
+  <data name="js_err_confirm" xml:space="preserve"><value>أكّد أن الصورة لا تحتوي بيانات تعريفية بالمريض.</value></data>
+  <data name="js_err_network" xml:space="preserve"><value>تعذّر الاتصال بالخادم. تحقق من الشبكة.</value></data>
+  <data name="js_err_timeout" xml:space="preserve"><value>استغرق التحليل وقتاً أطول من المعتاد. حاول مرة أخرى.</value></data>
+  <data name="js_err_429" xml:space="preserve"><value>طلبات كثيرة في وقت قصير. انتظر قليلاً.</value></data>
+  <data name="js_err_auth" xml:space="preserve"><value>انتهت الجلسة. سجّل الدخول من جديد.</value></data>
+  <data name="js_err_generic" xml:space="preserve"><value>حدث خطأ. حاول مرة أخرى.</value></data>
+  <data name="js_file_ready" xml:space="preserve"><value>تم اختيار «{name}» ({size}). أكّد الإقرار ثم ابدأ التحليل.</value></data>
+  <data name="js_status_uploading" xml:space="preserve"><value>جارٍ رفع الصورة…</value></data>
+  <data name="js_status_preparing" xml:space="preserve"><value>نجهّز الصورة وننظّفها…</value></data>
+  <data name="js_status_analyzing" xml:space="preserve"><value>النموذج يقرأ الصورة…</value></data>
+  <data name="js_status_heatmap" xml:space="preserve"><value>نرسم الخريطة الحرارية…</value></data>
+  <data name="js_status_done" xml:space="preserve"><value>اكتمل التحليل</value></data>
+  <data name="js_verdict_pneumonia" xml:space="preserve"><value>التهاب مُحتمل</value></data>
+  <data name="js_verdict_normal" xml:space="preserve"><value>لا مؤشرات</value></data>
+  <data name="js_borderline" xml:space="preserve"><value>قريبة من الحد</value></data>
+  <data name="js_legend_pneumonia" xml:space="preserve"><value>التهاب مُحتمل</value></data>
+  <data name="js_legend_normal" xml:space="preserve"><value>سليم</value></data>
+  <data name="js_chart_none" xml:space="preserve"><value>لا بيانات بعد</value></data>
+  <data name="js_chart_30d_summary" xml:space="preserve"><value>مخطط أعمدة: {total} تحليلاً خلال {days} يوماً</value></data>
+  <data name="js_bar_tip" xml:space="preserve"><value>{date}: {count}</value></data>
+  <data name="js_load_error" xml:space="preserve"><value>تعذّر تحميل السجل.</value></data>
+  <data name="js_retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="loc_viewer_label" xml:space="preserve"><value>عارض مواضع الإصابة على الصورة</value></data>
+  <data name="loc_caption" xml:space="preserve"><value>المربعات تقريبية: أسماء المناطق مستنتجة من موضع المربع على صورة أمامية قياسية وليست تحديداً للفصوص. العتامة غير نوعية ولا تكفي للتشخيص، والنتيجة تحتاج مراجعة طبيب مختص.</value></data>
+  <data name="loc_title" xml:space="preserve"><value>البؤر المكتشفة</value></data>
+  <data name="loc_count" xml:space="preserve"><value>بؤرة مكتشفة</value></data>
+  <data name="loc_confidence" xml:space="preserve"><value>ثقة الكاشف</value></data>
+  <data name="loc_confidence_note" xml:space="preserve"><value>ثقة الكاشف قيمة تجريبية وليست احتمالاً سريرياً.</value></data>
+  <data name="loc_secondary" xml:space="preserve"><value>ظهرت هذه البؤر بعتبة كشف منخفضة، فثقتها أقل ويلزم تدقيق إضافي.</value></data>
+  <data name="loc_diffuse" xml:space="preserve"><value>لم يحدد الكاشف مربعاً واضحاً. هذا لا يثبت أن الإصابة منتشرة ولا ينفيها.</value></data>
+  <data name="loc_negative" xml:space="preserve"><value>لا تُعرض مربعات لأن المصنّف لم يرصد مؤشرات التهاب رئوي.</value></data>
+  <data name="loc_review" xml:space="preserve"><value>تعارض بين المصنّف والكاشف؛ يلزم مراجعة طبية. نتيجة المصنّف لم تتغير.</value></data>
+  <data name="detector_title" xml:space="preserve"><value>كاشف المواضع (YOLO)</value></data>
+  <data name="detector_status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="detector_available" xml:space="preserve"><value>متاح</value></data>
+  <data name="detector_unavailable" xml:space="preserve"><value>غير متاح حالياً: يستمر التصنيف دون تحديد المواضع</value></data>
+  <data name="detector_arch" xml:space="preserve"><value>البنية</value></data>
+  <data name="detector_runtime" xml:space="preserve"><value>بيئة التشغيل</value></data>
+  <data name="detector_version" xml:space="preserve"><value>إصدار الكاشف</value></data>
+  <data name="detector_input" xml:space="preserve"><value>حجم الإدخال</value></data>
+  <data name="detector_conf" xml:space="preserve"><value>عتبة الثقة</value></data>
+  <data name="detector_iou" xml:space="preserve"><value>عتبة التداخل (NMS)</value></data>
+  <data name="detector_map50" xml:space="preserve"><value>mAP@50</value></data>
+  <data name="detector_map5095" xml:space="preserve"><value>mAP@50-95</value></data>
+  <data name="detector_precision" xml:space="preserve"><value>الدقة (Precision)</value></data>
+  <data name="detector_recall" xml:space="preserve"><value>الاستدعاء (Recall)</value></data>
+  <data name="detector_dataset" xml:space="preserve"><value>بيانات التدريب</value></data>
+  <data name="detector_trained" xml:space="preserve"><value>تاريخ التدريب</value></data>
+  <data name="detector_limits_title" xml:space="preserve"><value>حدود كاشف المواضع</value></data>
+  <data name="detector_note" xml:space="preserve"><value>العتبات والمقاييس تجريبية وليست مؤشرات أداء سريري. يلزم تحقق خارجي وإشراف طبي.</value></data>
+</root>

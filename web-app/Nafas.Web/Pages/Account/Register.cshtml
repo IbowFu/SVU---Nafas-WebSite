@@ -1,0 +1,56 @@
+@page
+@using Nafas.Domain.Constants
+@model Nafas.Web.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = L["register_title"].Value;
+    ViewData["Page"] = "auth";
+}
+
+<section class="container auth">
+    <form method="post" class="auth-card glass" novalidate>
+        <div class="auth-logo"><partial name="_LogoLockup" model='"full"' /></div>
+        <h1>@L["register_title"]</h1>
+        <p class="lead">@L["register_lead"]</p>
+
+        <div asp-validation-summary="ModelOnly" class="form-error" role="alert"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div class="field">
+            <label asp-for="Input.DisplayName"></label>
+            <input asp-for="Input.DisplayName" autocomplete="name" required />
+            <span asp-validation-for="Input.DisplayName" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.Email"></label>
+            <input asp-for="Input.Email" type="email" autocomplete="username" dir="ltr" required />
+            <span asp-validation-for="Input.Email" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.Password"></label>
+            <input asp-for="Input.Password" autocomplete="new-password" dir="ltr" required />
+            <span class="field-hint">@L["register_password_hint"]</span>
+            <span asp-validation-for="Input.Password" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.ConfirmPassword"></label>
+            <input asp-for="Input.ConfirmPassword" autocomplete="new-password" dir="ltr" required />
+            <span asp-validation-for="Input.ConfirmPassword" class="field-error"></span>
+        </div>
+
+        <fieldset class="role-pick">
+            <legend>@L["field_role"]</legend>
+            <label class="chip chip-lg">
+                <input type="radio" asp-for="Input.Role" value="@AppRoles.Doctor" />
+                <span>@L["role_doctor"]</span>
+            </label>
+            <label class="chip chip-lg">
+                <input type="radio" asp-for="Input.Role" value="@AppRoles.Student" />
+                <span>@L["role_student"]</span>
+            </label>
+            <span asp-validation-for="Input.Role" class="field-error"></span>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-lg block" data-magnetic>@L["register_submit"]</button>
+        <p class="auth-alt">@L["register_have_account"] <a asp-page="/Account/Login" asp-route-returnUrl="@Model.ReturnUrl">@L["nav_login"]</a></p>
+    </form>
+</section>

@@ -1,0 +1,13 @@
+@page
+@model Nafas.Web.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = L["denied_title"].Value;
+    ViewData["Page"] = "error";
+}
+
+<section class="container error-page">
+    <p class="mono error-code">403</p>
+    <h1>@L["denied_title"]</h1>
+    <p class="lead">@L["denied_text"]</p>
+    <a class="btn btn-primary" data-magnetic href="/">@L["error_home"]</a>
+</section>

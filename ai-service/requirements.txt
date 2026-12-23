@@ -1,0 +1,13 @@
+# Nafas AI service (Python 3.11)
+# Use the SAME tensorflow/keras major version that trained the model (see model_meta.json > versions).
+tensorflow>=2.16
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic-settings>=2.2
+opencv-python-headless
+pillow
+numpy
+# --- lesion localization + automatic model download (upgrade pack). ONNX Runtime only: NO PyTorch/Ultralytics here.
+onnxruntime>=1.20,<2
+requests>=2.32.4,<3

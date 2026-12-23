@@ -1,0 +1,20 @@
+{
+  "name": "nafas-client",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Builds the two vendor bundles served from wwwroot/lib. The built files are already committed; run this only to upgrade libraries.",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:vendor && npm run build:hero",
+    "build:vendor": "esbuild vendor.src.js --bundle --minify --format=esm --target=es2020 --outfile=../wwwroot/lib/vendor.min.js",
+    "build:hero": "esbuild hero-lungs.src.js --bundle --minify --format=esm --target=es2020 --outfile=../wwwroot/js/hero-lungs.min.js"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
