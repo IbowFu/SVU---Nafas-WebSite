@@ -2,10 +2,7 @@ import { gsap, ScrollTrigger } from './vendor.js';
 
 export const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Splits text into WORDS only, never letters: Arabic letters join, so splitting per character
- * would break the shaping. Each word sits in an overflow mask so it can slide up into view.
- */
+
 export function splitWords(el) {
   if (el.dataset.split === '1') return el.querySelectorAll('.wi');
   const text = el.textContent.trim();
@@ -41,7 +38,7 @@ function playWords(el, delay = 0) {
   );
 }
 
-/** Masked word reveals + staggered fades, driven by ScrollTrigger. Hero items (in the first viewport) play at once. */
+
 export function initReveals() {
   if (prefersReduced) return;
 
@@ -64,7 +61,7 @@ export function initReveals() {
   });
 }
 
-/** Animates numbers from 0 to data-count (keeps data-decimals). Western digits always. */
+
 export function initCountUps(root = document) {
   root.querySelectorAll('[data-count]').forEach((el) => {
     const target = parseFloat(el.dataset.count);
@@ -75,7 +72,6 @@ export function initCountUps(root = document) {
     const state = { v: 0 };
     show(0);
     const run = () => gsap.to(state, { v: target, duration: 1.8, ease: 'power3.out', onUpdate: () => show(state.v), onComplete: () => show(target) });
-    // Critical values (the result gauge) count up at once; decorative ones wait until scrolled into view.
     if (el.hasAttribute('data-count-now') || el.getBoundingClientRect().top < innerHeight) run();
     else ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: run });
   });

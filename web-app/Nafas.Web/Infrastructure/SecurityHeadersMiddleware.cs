@@ -1,9 +1,5 @@
 namespace Nafas.Web.Infrastructure;
 
-/// <summary>
-/// Strict CSP: no inline scripts or styles anywhere in the markup (all scripts are external ES modules,
-/// dynamic values are set through the CSSOM). Development relaxes it so hot reload keeps working.
-/// </summary>
 public sealed class SecurityHeadersMiddleware
 {
     private readonly RequestDelegate _next;

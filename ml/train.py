@@ -1,10 +1,3 @@
-"""Train Nafas. Works on Colab and on a local machine.
-
-    python train.py                       # auto-detect environment, DenseNet121
-    python train.py --env colab           # artifacts go to Drive if mounted
-    python train.py --backbone mobilenetv2
-    python train.py --batch-size 16       # smaller local GPU
-"""
 from __future__ import annotations
 
 import argparse
@@ -63,12 +56,11 @@ def main():
     out = env.out_dir
     spec = BACKBONES[a.backbone]
 
-    # ---- data
     root = locate_dataset(a.data_dir)
     df = make_splits(collect_images(root))
     if a.limit_per_class:
         df = df.groupby(["split", "label"], group_keys=False).head(a.limit_per_class).reset_index(drop=True)
-    df.to_csv(out / "splits.csv", index=False)   # reproducible split, reused by evaluate.py
+    df.to_csv(out / "splits.csv", index=False)
 
     tr, va = df[df.split == "train"], df[df.split == "val"]
     train_ds = make_dataset(tr.path.values, tr.label.values, a.batch_size, training=True)
@@ -76,7 +68,6 @@ def main():
     cw = class_weights(tr.label.to_numpy())
     print(f"[nafas] class weights: {cw}")
 
-    # ---- model + two-stage training
     weights = None if a.weights.lower() == "none" else a.weights
     model = build_model(a.backbone, IMG_SIZE, weights)
 
@@ -92,7 +83,6 @@ def main():
     model.save(model_path)
     print(f"[nafas] saved model -> {model_path}")
 
-    # ---- evaluation (threshold from VAL, numbers from TEST)
     res = evaluate_and_report(model, df, out, spec["cam_layer"], a.target_recall, a.batch_size)
 
     meta = {

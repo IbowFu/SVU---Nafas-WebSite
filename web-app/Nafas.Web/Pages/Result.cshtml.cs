@@ -26,14 +26,11 @@ public class ResultModel : PageModel
     public AnalysisRecord Record { get; private set; } = null!;
     public bool IsPneumonia => Record.Verdict == Verdict.Pneumonia;
 
-    /// <summary>Lesion localization saved with the record. Null for records created before the upgrade.</summary>
-    public AiLocalization? Localization { get; private set; }
+        public AiLocalization? Localization { get; private set; }
 
-    /// <summary>The localization block is shown only when a real detector result exists (not for "unavailable").</summary>
-    public bool ShowLocalization => Localization is { Status: not LocalizationStatuses.DetectorUnavailable };
+        public bool ShowLocalization => Localization is { Status: not LocalizationStatuses.DetectorUnavailable };
 
-    /// <summary>Boxes in the browser widget's format (HTML-encoded by Razor when placed in an attribute).</summary>
-    public string DetectionsJson => LocalizationJson.ToWidgetJson(Localization?.Detections ?? Array.Empty<AiDetection>());
+        public string DetectionsJson => LocalizationJson.ToWidgetJson(Localization?.Detections ?? Array.Empty<AiDetection>());
 
     private string? UserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -63,8 +60,7 @@ public class ResultModel : PageModel
             return NotFound();
         }
 
-        // Optional: the boxes image + foci table. Any problem here just leaves the section out; the report still renders.
-        var localization = LocalizationJson.TryParse(record.LocalizationJson);
+                var localization = LocalizationJson.TryParse(record.LocalizationJson);
         byte[]? localizedImage = null;
         if (!string.IsNullOrEmpty(record.LocalizedPath))
         {

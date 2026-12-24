@@ -1,7 +1,3 @@
-"""Re-run evaluation on a saved model using the saved split (splits.csv).
-
-    python evaluate.py --out artifacts --target-recall 0.98
-"""
 from __future__ import annotations
 
 import argparse

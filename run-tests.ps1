@@ -1,9 +1,9 @@
-# Nafas - one local test command (no Colab, no GPU, no Ultralytics needed).
-# Run from the repository root:   powershell -ExecutionPolicy Bypass -File .\run-tests.ps1   [-SkipWeb]
-#   1. ai-service : the original API tests + the upgrade-pack tests (lesion localization with a real ONNX Runtime)
-#   2. ml         : detector dataset preparation + the publish_models <-> model_downloader contract
-#   3. web-app    : restore + build of Nafas.sln (skipped with -SkipWeb or when the .NET SDK is missing)
-# Prerequisite: .\setup.ps1 has created ai-service\.venv.
+
+
+
+
+
+
 param([switch]$SkipWeb)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot

@@ -1,12 +1,3 @@
-"""Transfer-learning model: DenseNet121 (default) or MobileNetV2 (fallback).
-
-Design notes
-- Input is RAW RGB 0-255. Rescaling/Normalization are layers INSIDE the model, so the
-  FastAPI service never has to re-implement preprocessing.
-- The backbone is built with `input_tensor=` so the graph is FLAT (no nested sub-model).
-  That makes Grad-CAM trivial: model.get_layer("conv5_block16_concat") just works.
-- Output: one sigmoid unit = P(PNEUMONIA).
-"""
 from __future__ import annotations
 
 import keras
@@ -15,13 +6,13 @@ from keras import layers
 BACKBONES = {
     "densenet121": dict(
         cls="DenseNet121",
-        preprocess="torch",                    # (x/255 - mean) / std
-        cam_layer="conv5_block16_concat",      # last conv feature map (7x7x1024)
-        fine_tune_from="conv5_block1_0_bn",    # unfreeze the last dense block
+        preprocess="torch",
+        cam_layer="conv5_block16_concat",
+        fine_tune_from="conv5_block1_0_bn",
     ),
     "mobilenetv2": dict(
         cls="MobileNetV2",
-        preprocess="tf",                       # x/127.5 - 1
+        preprocess="tf",
         cam_layer="out_relu",
         fine_tune_from="block_13_expand",
     ),
@@ -62,13 +53,11 @@ def compile_model(model: keras.Model, lr: float) -> None:
 
 
 def freeze_backbone(model: keras.Model) -> None:
-    """Stage 1: train only the new head."""
     for l in model.layers:
         l.trainable = l.name in HEAD_LAYERS
 
 
 def unfreeze_for_finetune(model: keras.Model, backbone: str) -> None:
-    """Stage 2: unfreeze the last block. BatchNorm stays frozen (stable with small batches)."""
     start = model.layers.index(model.get_layer(BACKBONES[backbone]["fine_tune_from"]))
     for i, l in enumerate(model.layers):
         l.trainable = (i >= start or l.name in HEAD_LAYERS) and not isinstance(l, layers.BatchNormalization)

@@ -8,8 +8,7 @@ public static class Endpoints
 {
     public static void MapNafasEndpoints(this WebApplication app)
     {
-        // Language switch: sets the culture cookie, then returns to the same page.
-        app.MapGet("/culture", (HttpContext ctx, string? culture, string? returnUrl) =>
+                app.MapGet("/culture", (HttpContext ctx, string? culture, string? returnUrl) =>
         {
             var chosen = string.Equals(culture, "en", StringComparison.OrdinalIgnoreCase) ? "en" : "ar";
             ctx.Response.Cookies.Append(
@@ -25,8 +24,7 @@ public static class Endpoints
             return Results.LocalRedirect(SafeLocalUrl(returnUrl));
         }).AllowAnonymous();
 
-        // Images are served only to their owner (admins cannot browse other people's X-rays).
-        app.MapGet("/files/{kind}/{id:guid}", async (
+                app.MapGet("/files/{kind}/{id:guid}", async (
             string kind, Guid id, HttpContext ctx, ClaimsPrincipal user,
             IAnalysisRepository repo, IImageStorage storage, CancellationToken ct) =>
         {
@@ -61,8 +59,7 @@ public static class Endpoints
         }).RequireAuthorization();
     }
 
-    /// <summary>Only same-site relative paths; anything else becomes "/".</summary>
-    public static string SafeLocalUrl(string? url) =>
+        public static string SafeLocalUrl(string? url) =>
         !string.IsNullOrEmpty(url) && url[0] == '/' && (url.Length == 1 || (url[1] != '/' && url[1] != '\\'))
             ? url
             : "/";

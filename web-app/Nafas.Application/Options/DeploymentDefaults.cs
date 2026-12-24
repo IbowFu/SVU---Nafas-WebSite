@@ -2,21 +2,14 @@ using System.Globalization;
 
 namespace Nafas.Application.Options;
 
-/// <summary>
-/// Maps the platform variables Railway provides (DATABASE_URL, AI_SERVICE_URL, PORT, RAILWAY_VOLUME_MOUNT_PATH) onto the
-/// app's own configuration keys. Pure and side-effect free. An explicitly configured value (environment variable such as
-/// Storage__RootPath) ALWAYS wins, and with none of these variables set the result is empty: local runs are unchanged.
-/// </summary>
 public static class DeploymentDefaults
 {
-    /// <summary>Configuration overrides to add on top of appsettings.json (keys use ':' separators).</summary>
-    public static IReadOnlyDictionary<string, string?> FromEnvironment(Func<string, string?> env)
+        public static IReadOnlyDictionary<string, string?> FromEnvironment(Func<string, string?> env)
     {
         var result = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
         bool Explicit(string name) => !string.IsNullOrWhiteSpace(env(name));
 
-        // ---- PostgreSQL (Railway plugin). SQLite stays the default when DATABASE_URL is absent. ----
-        var pg = DatabaseUrl.ToNpgsqlConnectionString(env("DATABASE_URL"));
+                var pg = DatabaseUrl.ToNpgsqlConnectionString(env("DATABASE_URL"));
         var usesPostgres = pg is not null && !Explicit("ConnectionStrings__Default") && !Explicit("Database__Provider");
         if (usesPostgres)
         {
@@ -24,14 +17,12 @@ public static class DeploymentDefaults
             result["ConnectionStrings:Default"] = pg;
         }
 
-        // ---- AI service address ----
-        var ai = env("AI_SERVICE_URL")?.Trim();
+                var ai = env("AI_SERVICE_URL")?.Trim();
         if (!string.IsNullOrEmpty(ai) && !Explicit("AiService__BaseUrl")
             && Uri.TryCreate(ai, UriKind.Absolute, out var aiUri) && aiUri.Scheme is "http" or "https")
             result["AiService:BaseUrl"] = ai.TrimEnd('/');
 
-        // ---- Railway Volume: uploads, SQLite file (only when Postgres is not used) and auth cookie keys survive redeploys ----
-        var mount = env("RAILWAY_VOLUME_MOUNT_PATH")?.Trim();
+                var mount = env("RAILWAY_VOLUME_MOUNT_PATH")?.Trim();
         if (!string.IsNullOrEmpty(mount) && mount.StartsWith('/'))
         {
             mount = mount.TrimEnd('/');
@@ -43,12 +34,9 @@ public static class DeploymentDefaults
         return result;
     }
 
-    /// <summary>"http://0.0.0.0:{PORT}" when the platform dictates a port and no URL was configured explicitly; otherwise null.</summary>
-    public static string? ListenUrl(Func<string, string?> env)
+        public static string? ListenUrl(Func<string, string?> env)
     {
-        // Only an explicit URL list blocks PORT. ASPNETCORE_HTTP_PORTS is deliberately NOT checked: the official .NET 8
-        // container images preset it to 8080, and the platform's PORT must win over that default.
-        if (!string.IsNullOrWhiteSpace(env("ASPNETCORE_URLS")) || !string.IsNullOrWhiteSpace(env("DOTNET_URLS")))
+                        if (!string.IsNullOrWhiteSpace(env("ASPNETCORE_URLS")) || !string.IsNullOrWhiteSpace(env("DOTNET_URLS")))
             return null;
         return int.TryParse(env("PORT"), NumberStyles.None, CultureInfo.InvariantCulture, out var port) && port is > 0 and < 65536
             ? $"http://0.0.0.0:{port}"
@@ -56,7 +44,6 @@ public static class DeploymentDefaults
     }
 }
 
-/// <summary>Converts a postgres:// URL (Railway's DATABASE_URL) into an Npgsql connection string.</summary>
 public static class DatabaseUrl
 {
     public static string? ToNpgsqlConnectionString(string? url)
@@ -76,8 +63,7 @@ public static class DatabaseUrl
             if (parts.Length > 1) password = Uri.UnescapeDataString(parts[1]);
         }
 
-        // sslmode from the query string wins; Railway's internal network does not need TLS, its public proxy does.
-        var sslMode = "Prefer";
+                var sslMode = "Prefer";
         foreach (var pair in uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
         {
             var kv = pair.Split('=', 2);

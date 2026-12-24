@@ -1,8 +1,3 @@
-"""Shared constants + environment setup.
-
-The same code runs on Google Colab and on a local machine (GPU or CPU).
-Pick with `--env colab|local|auto` (auto = detect).
-"""
 from __future__ import annotations
 
 import os
@@ -13,7 +8,7 @@ from pathlib import Path
 
 SEED = 42
 IMG_SIZE = 224
-CLASS_NAMES = ["NORMAL", "PNEUMONIA"]  # index 1 = positive class (PNEUMONIA)
+CLASS_NAMES = ["NORMAL", "PNEUMONIA"]
 
 
 def in_colab() -> bool:
@@ -22,8 +17,8 @@ def in_colab() -> bool:
 
 @dataclass
 class Env:
-    name: str          # "colab" | "local"
-    out_dir: Path      # where model / metrics / plots are written
+    name: str
+    out_dir: Path
     gpus: list[str]
 
 
@@ -39,13 +34,12 @@ def setup_environment(env: str = "auto", out_dir: str | None = None, seed: int =
         try:
             tf.config.experimental.set_memory_growth(g, True)
         except RuntimeError:
-            pass  # already initialised
+            pass
 
     if out_dir:
         out = Path(out_dir)
     elif name == "colab":
         drive = Path("/content/drive/MyDrive")
-        # Prefer Drive so artifacts survive a Colab disconnect.
         out = drive / "nafas" / "artifacts" if drive.exists() else Path("/content/nafas_artifacts")
     else:
         out = Path(__file__).resolve().parents[1] / "artifacts"

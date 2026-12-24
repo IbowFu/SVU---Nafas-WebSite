@@ -1,4 +1,3 @@
-"""Nafas AI service.   Run:  uvicorn app.main:app --host 127.0.0.1 --port 8000"""
 from __future__ import annotations
 
 import logging
@@ -30,9 +29,7 @@ def _error(request: Request, status: int, code: str, message: str) -> JSONRespon
 
 
 def _bootstrap_models(settings: Settings) -> None:
-    """Pull missing model files at start-up when NAFAS_*_URL are configured (HTTPS only). Never raises:
-    if a required file cannot be obtained the service still starts and /health reports 'degraded'."""
-    for key, value in settings.download_env.items():     # values coming from a local .env file
+    for key, value in settings.download_env.items():
         os.environ.setdefault(key, value)
     wanted = ("NAFAS_MODEL_URL", "NAFAS_MODEL_META_URL", "NAFAS_DETECTOR_URL", "NAFAS_DETECTOR_META_URL")
     if not any(os.environ.get(k) for k in wanted) and os.environ.get("NAFAS_FORCE_MODEL_DOWNLOAD", "").lower() != "true":
@@ -41,7 +38,7 @@ def _bootstrap_models(settings: Settings) -> None:
         from ai_modules.model_downloader import ensure_models_ready
         ready = ensure_models_ready(settings.models_path)
         log.info("Model files ready in %s: %s", settings.models_path, ", ".join(sorted(ready)) or "none")
-    except Exception as e:  # noqa: BLE001 - messages from the downloader never contain URLs or tokens
+    except Exception as e:
         log.error("Model bootstrap failed: %s", e)
 
 
@@ -53,9 +50,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         await run_in_threadpool(_bootstrap_models, settings)
         store = ModelStore(settings)
-        await run_in_threadpool(store.load)       # never crashes: failure => /health says 'degraded'
+        await run_in_threadpool(store.load)
         localizer = LocalizationService(settings)
-        await run_in_threadpool(localizer.load)   # never crashes: failure => localization 'detector_unavailable'
+        await run_in_threadpool(localizer.load)
         app.state.store = store
         app.state.localizer = localizer
         app.state.started = time.time()

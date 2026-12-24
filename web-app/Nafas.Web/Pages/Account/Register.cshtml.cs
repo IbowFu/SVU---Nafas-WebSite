@@ -56,8 +56,7 @@ public class RegisterModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        // Admin can never be self-selected.
-        if (!AppRoles.SelfRegistrable.Contains(Input.Role))
+                if (!AppRoles.SelfRegistrable.Contains(Input.Role))
             ModelState.AddModelError("Input.Role", _l["val_role"].Value);
 
         if (!ModelState.IsValid) return Page();

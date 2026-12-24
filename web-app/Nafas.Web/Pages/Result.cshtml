@@ -26,7 +26,7 @@
         }
     </header>
 
-    <div class="result-grid">
+    <div class="viewers">
         <section class="compare glass" aria-label="@L["result_compare_label"]">
             <div class="compare-stage" data-compare>
                 <img class="compare-base" src="/files/original/@r.Id" alt="@L["result_original_alt"]" />
@@ -41,7 +41,22 @@
             </div>
             <p class="caption">@L["result_heatmap_caption"]</p>
         </section>
+        @if (Model.ShowLocalization && loc is not null)
+        {
+            <section class="localize glass" aria-label="@L["loc_viewer_label"]">
+                <div class="localize-stage"
+                     data-localize
+                     data-lang="@(isAr ? "ar" : "en")"
+                     data-detections="@Model.DetectionsJson"
+                     data-gradcam-url="/files/heatmap/@r.Id">
+                    <img class="localize-img" src="/files/original/@r.Id" alt="@L["result_original_alt"]" />
+                </div>
+                <p class="caption">@L["loc_caption"]</p>
+            </section>
+        }
+    </div>
 
+    <div class="result-details">
         <section class="verdict-card glass" aria-labelledby="gauge-title">
             <h2 id="gauge-title" class="card-title">@L["result_indicator"]</h2>
 
@@ -85,22 +100,8 @@
                 <button type="submit" class="link-danger">@L["result_delete"]</button>
             </form>
         </section>
-    </div>
-
-    @if (Model.ShowLocalization && loc is not null)
-    {
-        <div class="result-grid localize-grid">
-            <section class="localize glass" aria-label="@L["loc_viewer_label"]">
-                <div class="localize-stage"
-                     data-localize
-                     data-lang="@(isAr ? "ar" : "en")"
-                     data-detections="@Model.DetectionsJson"
-                     data-gradcam-url="/files/heatmap/@r.Id">
-                    <img class="localize-img" src="/files/original/@r.Id" alt="@L["result_original_alt"]" />
-                </div>
-                <p class="caption">@L["loc_caption"]</p>
-            </section>
-
+        @if (Model.ShowLocalization && loc is not null)
+        {
             <section class="foci glass" aria-labelledby="foci-title">
                 <h2 id="foci-title" class="card-title">@L["loc_title"]</h2>
 
@@ -140,8 +141,9 @@
                     <p class="explain-warn foci-warn" role="alert">@L["loc_review"]</p>
                 }
             </section>
-        </div>
-    }
+        }
+    </div>
+
 
     <partial name="_Disclaimer" />
 </article>

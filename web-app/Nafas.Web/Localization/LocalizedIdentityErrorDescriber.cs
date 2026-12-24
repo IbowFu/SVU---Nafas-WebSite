@@ -3,7 +3,6 @@ using Microsoft.Extensions.Localization;
 
 namespace Nafas.Web.Localization;
 
-/// <summary>Identity validation messages in the visitor's language (resx keys "idErr_*").</summary>
 public sealed class LocalizedIdentityErrorDescriber : IdentityErrorDescriber
 {
     private readonly IStringLocalizer<SharedResource> _l;

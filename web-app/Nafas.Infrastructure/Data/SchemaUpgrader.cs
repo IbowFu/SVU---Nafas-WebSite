@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Nafas.Infrastructure.Data;
 
-/// <summary>Adds columns introduced after a database was first created. Idempotent; a no-op on a fresh database.</summary>
 public static class SchemaUpgrader
 {
     public static async Task UpgradeAsync(NafasDbContext db, ILogger log, CancellationToken ct = default)

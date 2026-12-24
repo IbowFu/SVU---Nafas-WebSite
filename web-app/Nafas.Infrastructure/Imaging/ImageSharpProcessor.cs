@@ -11,10 +11,6 @@ using SixLabors.ImageSharp.Processing;
 
 namespace Nafas.Infrastructure.Imaging;
 
-/// <summary>
-/// Never trusts the file extension or Content-Type: the real format is read from the bytes.
-/// Output is a fresh PNG with all metadata (EXIF, ICC, XMP, IPTC, PNG text chunks) removed.
-/// </summary>
 public sealed class ImageSharpProcessor : IImageProcessor
 {
     private readonly UploadOptions _opt;

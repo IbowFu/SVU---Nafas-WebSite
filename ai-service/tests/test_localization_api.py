@@ -1,5 +1,3 @@
-"""Localization is ADDITIVE: every pre-existing field keeps its name/meaning, and a missing or broken detector never
-changes the classifier result. These tests run the real ONNX Runtime on a tiny hand-made detector (no weights needed)."""
 import base64
 import json
 import os
@@ -13,7 +11,7 @@ from tests.conftest import make_client, xray_bytes
 from tests.test_api import post
 
 onnx = pytest.importorskip("onnx")
-from onnx import TensorProto, helper, numpy_helper  # noqa: E402
+from onnx import TensorProto, helper, numpy_helper
 
 OLD_PREDICT_FIELDS = {"label", "confidence", "probability_pneumonia", "threshold", "borderline", "heatmap_base64",
                       "heatmap_media_type", "inference_ms", "total_ms", "model_version", "request_id", "disclaimer"}
@@ -28,10 +26,9 @@ def _restore_env():
 
 
 def _toy_detector(path):
-    """Raw single-class YOLO export contract: images [1,3,640,640] -> output0 [1,5,N] = cx,cy,w,h,score (pixels)."""
     out = np.zeros((1, 5, 2), np.float32)
-    out[0, :, 0] = [160, 200, 160, 160, 0.90]      # a clear box
-    out[0, :, 1] = [480, 200, 10, 10, 0.10]        # below every threshold
+    out[0, :, 0] = [160, 200, 160, 160, 0.90]
+    out[0, :, 1] = [480, 200, 10, 10, 0.10]
     graph = helper.make_graph(
         [helper.make_node("Constant", [], ["c"], value=numpy_helper.from_array(out)),
          helper.make_node("Identity", ["c"], ["output0"])],
@@ -48,7 +45,7 @@ def _dir(tmp_path, artifacts, *, threshold=0.0, detector=True, broken=False):
     d.mkdir()
     shutil.copy(artifacts / "nafas_model.keras", d / "nafas_model.keras")
     meta = json.loads((artifacts / "model_meta.json").read_text(encoding="utf-8"))
-    meta["threshold"] = threshold                 # 0.0 => always positive, 1.1 => always negative
+    meta["threshold"] = threshold
     (d / "model_meta.json").write_text(json.dumps(meta), encoding="utf-8")
     if detector:
         if broken:
@@ -83,10 +80,10 @@ def test_positive_case_returns_boxes_and_keeps_every_old_field(artifacts, tmp_pa
 def test_negative_case_never_shows_boxes_but_asks_for_review_on_conflict(artifacts, tmp_path):
     with make_client(_dir(tmp_path, artifacts, threshold=1.1)) as c:
         j = post(c, xray_bytes()).json()
-        assert j["label"] == "NORMAL"                                   # classifier verdict is NOT flipped
+        assert j["label"] == "NORMAL"
         loc = j["localization"]
         assert loc["status"] == "negative" and loc["detections"] == []
-        assert loc["review_required"] is True and loc["warning"]       # 0.90 >= 0.65 detector/classifier conflict
+        assert loc["review_required"] is True and loc["warning"]
         assert j["localized_image_base64"] is None
 
 
@@ -113,7 +110,7 @@ def test_health_and_model_info_gain_a_detector_block(artifacts, tmp_path):
         assert h["detector"] == {"is_available": True, "runtime": "onnxruntime-cpu", "version": "1.0.0",
                                  "architecture": "yolo11s", "img_size": 640, "conf_threshold": 0.35, "iou_threshold": 0.45}
         m = c.get("/model-info").json()
-        assert m["version"] == "0.0-test" and m["architecture"]["input_shape"] == [224, 224, 3]   # old fields untouched
+        assert m["version"] == "0.0-test" and m["architecture"]["input_shape"] == [224, 224, 3]
         assert m["detector"]["is_available"] is True and m["detector"]["metrics"]["mAP50"] == 0.31
         assert m["detector"]["limitations"] == ["test only"] and m["detector"]["dataset"] == "synthetic test"
 
@@ -124,7 +121,6 @@ def test_localization_can_be_switched_off(artifacts, tmp_path):
         assert post(c, xray_bytes()).json()["localization"]["status"] == "detector_unavailable"
 
 
-# ------------------------------------------------------------------ start-up model bootstrap
 def test_bootstrap_downloads_into_the_configured_model_dir(artifacts, tmp_path, monkeypatch):
     calls = []
 
@@ -141,7 +137,7 @@ def test_bootstrap_downloads_into_the_configured_model_dir(artifacts, tmp_path, 
                      model_meta_url="https://example.org/m.json") as c:
         assert calls == [str(target)]
         assert os.environ["NAFAS_MODEL_URL"] == "https://example.org/m.keras"
-        assert c.get("/health").json()["status"] == "ok"           # model loaded from NAFAS_MODEL_DIR
+        assert c.get("/health").json()["status"] == "ok"
 
 
 def test_bootstrap_failure_leaves_the_service_degraded_not_crashed(tmp_path, monkeypatch):

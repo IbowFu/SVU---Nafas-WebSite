@@ -1,6 +1,5 @@
 namespace Nafas.Infrastructure.Reports;
 
-/// <summary>PDF text in Arabic and English (the PDF is rendered in the language the user picks).</summary>
 public sealed record ReportStrings(
     string BrandSub,
     string Title,
@@ -24,8 +23,7 @@ public sealed record ReportStrings(
     string DisclaimerExtra,
     string Page,
     string Of,
-    // ---- lesion localization section (only rendered when the record has localization data) ----
-    string FociHeading,
+        string FociHeading,
     string FociImage,
     string FociColRegion,
     string FociColConfidence,

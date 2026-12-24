@@ -10,8 +10,7 @@ public sealed record AiPredictionResult(
     string HeatmapMediaType,
     double InferenceMs,
     string ModelVersion,
-    // ---- additive (lesion localization); null when the AI service has no detector or is an older version ----
-    AiLocalization? Localization = null,
+        AiLocalization? Localization = null,
     string? LocalizedImageBase64 = null,
     string? DetectorVersion = null);
 
@@ -45,13 +44,11 @@ public sealed record AiModelInfo(
     string? Dataset,
     string? IntendedPopulation,
     IReadOnlyList<string> Limitations,
-    AiDetectorInfo? Detector = null);      // additive: the YOLO localization detector card (null = not reported)
-
+    AiDetectorInfo? Detector = null);
 public sealed record ReportData(
     string PublicCode,
     DateTime CreatedAtUtc,
-    string Verdict,                 // "Normal" | "Pneumonia"
-    double Confidence,
+    string Verdict,                     double Confidence,
     double PneumoniaProbability,
     double Threshold,
     bool Borderline,
@@ -59,8 +56,7 @@ public sealed record ReportData(
     string ModelVersion,
     byte[] OriginalImage,
     byte[] HeatmapImage,
-    // ---- additive: lesion localization section of the PDF (all optional) ----
-    byte[]? LocalizedImage = null,
+        byte[]? LocalizedImage = null,
     IReadOnlyList<AiDetection>? Detections = null,
     string? LocalizationStatus = null,
     bool ReviewRequired = false,

@@ -1,4 +1,3 @@
-"""Single class YOLO11/8 raw export: [1,5,N], RGB float32, xywh pixels."""
 import base64
 import logging
 from pathlib import Path
@@ -22,7 +21,6 @@ def letterbox(image_bgr, size=640):
 
 
 def region(cx,cy):
-    # Standard frontal view only. No DICOM laterality inference.
     ar,en = ('الرئة اليمنى','Right Lung') if cx < .5 else ('الرئة اليسرى','Left Lung')
     zone,zone_en = [('الجزء العلوي','Upper'),('الجزء الأوسط','Middle'),('الجزء السفلي','Lower')][min(2,int(cy*3))]
     return f'{ar} — {zone}', f'{en} — {zone_en}'

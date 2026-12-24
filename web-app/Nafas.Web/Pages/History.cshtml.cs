@@ -17,8 +17,7 @@ public class HistoryModel : PageModel
 
     public void OnGet() { }
 
-    /// <summary>GET /History?handler=Data&amp;q=&amp;verdict=&amp;from=&amp;to=&amp;page=1</summary>
-    public async Task<IActionResult> OnGetDataAsync(string? q, string? verdict, string? from, string? to, int page = 1, CancellationToken ct = default)
+        public async Task<IActionResult> OnGetDataAsync(string? q, string? verdict, string? from, string? to, int page = 1, CancellationToken ct = default)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (userId is null) return Unauthorized();
@@ -34,8 +33,7 @@ public class HistoryModel : PageModel
             Search: q,
             Verdict: v,
             FromUtc: ParseDay(from),
-            ToUtc: ParseDay(to)?.AddDays(1),   // "to" is inclusive
-            Page: page,
+            ToUtc: ParseDay(to)?.AddDays(1),               Page: page,
             PageSize: 12);
 
         var result = await _repo.QueryAsync(userId, query, ct);
@@ -43,8 +41,7 @@ public class HistoryModel : PageModel
             result.Items.Select(HistoryItemViewModel.From).ToList(), result.Total, result.Page, result.HasMore));
     }
 
-    /// <summary>GET /History?handler=Stats</summary>
-    public async Task<IActionResult> OnGetStatsAsync(CancellationToken ct)
+        public async Task<IActionResult> OnGetStatsAsync(CancellationToken ct)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (userId is null) return Unauthorized();

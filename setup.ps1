@@ -1,5 +1,5 @@
-# Nafas - one-time setup (Windows PowerShell 5.1+ or PowerShell 7).
-# Run from the repository root:   powershell -ExecutionPolicy Bypass -File .\setup.ps1
+
+
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 

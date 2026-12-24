@@ -3,13 +3,11 @@ using Nafas.Domain.Enums;
 
 namespace Nafas.Application.ViewModels;
 
-/// <summary>Shape returned by the History JSON endpoint (camelCased by ASP.NET).</summary>
 public sealed record HistoryItemViewModel(
     Guid Id,
     string Code,
     DateTime CreatedAtUtc,
-    string Verdict,          // "normal" | "pneumonia"  (css/i18n key)
-    double Confidence,
+    string Verdict,              double Confidence,
     double Probability,
     bool Borderline,
     string OriginalUrl,

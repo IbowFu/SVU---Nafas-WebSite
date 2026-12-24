@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 TF_CPP_MIN_LOG_LEVEL=2 OMP_NUM_THREADS=2 KERAS_BACKEND=tensorflow
-# Real entry point of this project (override with NAFAS_ASGI_APP only if you rename it) and the Volume-backed model folder.
+
 ENV NAFAS_ASGI_APP=app.main:app NAFAS_MODEL_DIR=/data/models/v1
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 && rm -rf /var/lib/apt/lists/*

@@ -1,10 +1,3 @@
-"""Grad-CAM + heatmap rendering.
-
-GradCAM is the same algorithm as ml/nafas_ml/gradcam.py (kept in sync on purpose so the service
-does not depend on the training package). The overlay is drawn on the image at its ORIGINAL aspect
-ratio (long side capped), because the model's 224x224 input is a linear stretch of the original and
-the CAM maps back onto it exactly.
-"""
 from __future__ import annotations
 
 import base64
@@ -20,7 +13,6 @@ class GradCAM:
         self.grad_model = keras.Model(model.inputs, [model.get_layer(layer_name).output, model.output])
 
     def __call__(self, rgb224: np.ndarray) -> tuple[float, np.ndarray]:
-        """rgb224: uint8 HxWx3 already resized to the model input. Returns (P(PNEUMONIA), cam in [0,1])."""
         x = tf.convert_to_tensor(rgb224[None].astype("float32"))
         with tf.GradientTape() as tape:
             conv, preds = self.grad_model(x, training=False)

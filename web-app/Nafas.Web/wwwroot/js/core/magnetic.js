@@ -1,6 +1,6 @@
 import { prefersReduced } from './motion.js';
 
-/** Buttons drift slightly toward the pointer. Offsets are CSS variables, so RTL/LTR need no special case. */
+
 export function initMagnetic() {
   if (prefersReduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   document.querySelectorAll('[data-magnetic]').forEach((el) => {

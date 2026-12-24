@@ -9,7 +9,7 @@ const svg = (name, attrs = {}) => {
   return el;
 };
 
-/** Donut of pneumonia vs normal. Pure SVG; colours come from CSS variables. */
+
 export function renderDonut(container, { pneumonia, normal }) {
   const total = pneumonia + normal;
   container.replaceChildren();
@@ -58,11 +58,11 @@ export function renderDonut(container, { pneumonia, normal }) {
   }
 }
 
-/** 30-day bar chart. In RTL the timeline runs right-to-left, as an Arabic reader expects. */
+
 export function renderBars(container, daily) {
   container.replaceChildren();
   const total = daily.reduce((s, d) => s + d.count, 0);
-  const W = 600, H = 150, padB = 22, padT = 14;
+  const W = 600, H = 150, padB = 4, padT = 14;
   const n = daily.length;
   const gap = 6;
   const bw = (W - gap * (n - 1)) / n;
@@ -83,14 +83,16 @@ export function renderBars(container, daily) {
     rects.push(rect);
   });
 
-  const startLabel = svg('text', { x: isRtl ? W : 0, y: H - 6, 'text-anchor': 'start' });
-  startLabel.setAttribute('text-anchor', isRtl ? 'end' : 'start');
-  startLabel.textContent = fmtDay(daily[0].date);
-  const endLabel = svg('text', { x: isRtl ? 0 : W, y: H - 6 });
-  endLabel.setAttribute('text-anchor', isRtl ? 'start' : 'end');
-  endLabel.textContent = fmtDay(daily[n - 1].date);
-  root.append(startLabel, endLabel);
-  container.appendChild(root);
+  const axis = document.createElement('div');
+  axis.className = 'bars-axis';
+  for (const d of [daily[0], daily[n - 1]]) {
+    const span = document.createElement('span');
+    span.textContent = fmtDay(d.date);
+    axis.appendChild(span);
+  }
+  const box = document.createElement('div');
+  box.append(root, axis);
+  container.appendChild(box);
 
   if (!prefersReduced) {
     gsap.from(rects, { attr: { height: 0, y: H - padB }, duration: 0.9, ease: 'power3.out', stagger: 0.018 });

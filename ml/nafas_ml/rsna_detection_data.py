@@ -1,4 +1,3 @@
-"""Build a fresh patient-disjoint RSNA dataset, without copying DICOM headers."""
 import argparse
 import csv
 import random

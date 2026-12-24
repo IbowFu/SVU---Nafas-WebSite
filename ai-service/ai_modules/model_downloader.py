@@ -1,4 +1,3 @@
-"""HTTPS-only model bootstrap. Atomicity is per file, not per release."""
 import json
 import logging
 import os

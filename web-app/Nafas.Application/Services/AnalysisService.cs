@@ -9,10 +9,6 @@ using Nafas.Domain.Enums;
 
 namespace Nafas.Application.Services;
 
-/// <summary>
-/// Upload flow: validate -> sanitize -> AI service -> store files -> persist record.
-/// If persisting fails after files were written, the files are removed again.
-/// </summary>
 public sealed class AnalysisService : IAnalysisService
 {
     private readonly IImageProcessor _processor;
@@ -66,8 +62,7 @@ public sealed class AnalysisService : IAnalysisService
             throw new AnalysisException(AnalysisErrorCodes.AiBadResponse, "Heatmap is not valid base64.", ex);
         }
 
-        // Optional: the image with the detector's boxes (for the PDF). A bad payload never fails the analysis.
-        byte[]? localized = null;
+                byte[]? localized = null;
         if (!string.IsNullOrEmpty(ai.LocalizedImageBase64))
         {
             try { localized = Convert.FromBase64String(ai.LocalizedImageBase64); }
@@ -137,8 +132,7 @@ public sealed class AnalysisService : IAnalysisService
             var code = PublicCodeGenerator.Generate();
             if (!await _repo.PublicCodeExistsAsync(code, ct)) return code;
         }
-        // Astronomically unlikely; widen the code instead of failing.
-        return PublicCodeGenerator.Generate(8);
+                return PublicCodeGenerator.Generate(8);
     }
 
     private async Task SafeDeleteAsync(string path)

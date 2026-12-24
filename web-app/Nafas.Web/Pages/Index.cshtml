@@ -11,8 +11,6 @@
 
     <div class="container hero-inner">
         <p class="eyebrow hero-reveal">@L["hero_eyebrow"]</p>
-        @* Words are split on the server (whole words only: Arabic letters must stay joined) and animated by CSS,
-       so the headline paints immediately and never waits for JavaScript. *@
         <h1 class="hero-title words-css" aria-label="@L["hero_title"]">
             @foreach (var word in L["hero_title"].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {

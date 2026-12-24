@@ -1,8 +1,4 @@
-/**
- * Hero: ~16k particles shaped like two lungs and a bronchial tree that slowly "breathe" and
- * react subtly to the cursor. Only this file imports three.js (tree-shaken, minified), and it is
- * loaded lazily, on the landing page only.
- */
+
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, NormalBlending, PerspectiveCamera,
   Points, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer, Color,
@@ -10,7 +6,7 @@ import {
 
 const BREATH_SECONDS = 7.2;
 
-const VERT = /* glsl */ `
+const VERT =  `
 attribute float aSeed;
 attribute float aType;   // 0 = lung volume, 1 = airway
 attribute float aLung;   // -1 left, +1 right, 0 trachea
@@ -66,7 +62,7 @@ void main() {
   vBreath = uBreath;
 }`;
 
-const FRAG = /* glsl */ `
+const FRAG =  `
 precision mediump float;
 uniform vec3 uColorA;
 uniform vec3 uColorB;
@@ -87,7 +83,7 @@ void main() {
   gl_FragColor = vec4(col, a * vAlpha * uAlphaBoost);
 }`;
 
-// ---------------------------------------------------------------- geometry
+
 function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -102,14 +98,14 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 function sampleLung(side, rng) {
   const u = rng() * 2 - 1, th = rng() * Math.PI * 2, s = Math.sqrt(1 - u * u);
   let nx = s * Math.cos(th), ny = u, nz = s * Math.sin(th);
-  const shell = 1 - Math.pow(rng(), 2.6) * 0.55;            // biased toward the surface
+  const shell = 1 - Math.pow(rng(), 2.6) * 0.55;
   nx *= shell; ny *= shell; nz *= shell;
 
-  const apex = smooth(-1, 0.9, ny);                           // 0 base -> 1 apex
-  const widthF = 0.62 + 0.38 * (1 - apex);                    // broad base, narrow apex
+  const apex = smooth(-1, 0.9, ny);
+  const widthF = 0.62 + 0.38 * (1 - apex);
   const x = nx * 0.5 * widthF;
   let y = ny * 0.98;
-  if (y < -0.75) y = -0.75 + (y + 0.75) * 0.25;               // flattened diaphragm
+  if (y < -0.75) y = -0.75 + (y + 0.75) * 0.25;
   const z = nz * 0.4 * (0.7 + 0.3 * (1 - apex));
   return [side * (0.58 + x - 0.1 * apex), y - 0.05, z];
 }
@@ -126,7 +122,6 @@ function buildAirways(rng, target) {
       ]);
     }
   };
-  // trachea
   seg([0, 1.28, 0], [0, 0.62, 0], Math.round(target * 0.14), 0.05);
 
   const branch = (start, dir, len, depth, side) => {
@@ -179,7 +174,7 @@ function buildGeometry(count) {
   return g;
 }
 
-// ------------------------------------------------------------------ mount
+
 export function mountLungs(canvas, { reducedMotion = false, rtl = false } = {}) {
   let renderer;
   try {
@@ -215,7 +210,6 @@ export function mountLungs(canvas, { reducedMotion = false, rtl = false } = {}) 
   points.frustumCulled = false;
   scene.add(points);
 
-  // ---- theme: additive glow on dark, darker teal with normal blending on light
   const applyTheme = () => {
     const light = document.documentElement.dataset.theme === 'light';
     material.blending = light ? NormalBlending : AdditiveBlending;
@@ -229,7 +223,6 @@ export function mountLungs(canvas, { reducedMotion = false, rtl = false } = {}) 
   const themeObserver = new MutationObserver(applyTheme);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // ---- sizing
   const pr = Math.min(window.devicePixelRatio || 1, 1.75);
   const resize = () => {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
@@ -238,16 +231,14 @@ export function mountLungs(canvas, { reducedMotion = false, rtl = false } = {}) 
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     material.uniforms.uPR.value = pr * (h / 800 + 0.35);
-    // Wide screens: lungs sit on the inline-end side (opposite the headline). Narrow screens: centred,
-    // with the camera pulled back so both lungs fit the width instead of being cropped.
     const aspect = w / h;
     const halfFov = Math.tan((camera.fov * Math.PI) / 360);
     if (aspect < 1.1) {
       const z = Math.min(11, 3.4 / (2 * halfFov * aspect));
       camera.position.z = z;
       material.uniforms.uOffsetX.value = 0;
-      material.uniforms.uOffsetY.value = 2 * z * halfFov * 0.26;   // lungs sit in the empty upper part; text is at the bottom
-      material.uniforms.uRef.value = z * 0.95;                    // keep particle size constant when the camera pulls back
+      material.uniforms.uOffsetY.value = 2 * z * halfFov * 0.26;
+      material.uniforms.uRef.value = z * 0.95;
     } else {
       camera.position.z = 4.6;
       material.uniforms.uOffsetY.value = 0;
@@ -262,7 +253,6 @@ export function mountLungs(canvas, { reducedMotion = false, rtl = false } = {}) 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
 
-  // ---- cursor (smoothed; unprojected onto the z=0 plane)
   const target = new Vector2(0, 0), eased = new Vector2(0, 0);
   let mouseOn = 0, mouseOnTarget = 0;
   const ray = new Vector3(), world = new Vector3();
@@ -277,7 +267,6 @@ export function mountLungs(canvas, { reducedMotion = false, rtl = false } = {}) 
     document.addEventListener('pointerleave', onLeave);
   }
 
-  // ---- loop
   let running = false, visible = true, raf = 0, last = performance.now(), elapsed = 0;
   const renderOnce = () => renderer.render(scene, camera);
 
@@ -294,7 +283,6 @@ export function mountLungs(canvas, { reducedMotion = false, rtl = false } = {}) 
     mouseOn += (mouseOnTarget - mouseOn) * (1 - Math.exp(-dt * 5));
     material.uniforms.uMouseOn.value = mouseOn;
 
-    // Gentle parallax: the camera orbits a few degrees.
     camera.position.x = eased.x * 0.28;
     camera.position.y = 0.05 + eased.y * 0.16;
     camera.lookAt(0, 0, 0);

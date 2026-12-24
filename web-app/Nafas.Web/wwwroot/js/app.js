@@ -7,7 +7,7 @@ import { fmtDateTime } from './core/i18n.js';
 
 const root = document.documentElement;
 
-// Safety net: if anything below throws, never leave content hidden.
+
 const failsafe = setTimeout(() => root.classList.add('reveal-failsafe'), 4000);
 
 function initHeader() {
@@ -48,16 +48,13 @@ function initSmoothScroll() {
 }
 
 function initMisc() {
-  // Show UTC timestamps in the viewer's local time (Western digits).
   document.querySelectorAll('[data-local-time]').forEach((el) => {
     const iso = el.getAttribute('datetime');
     if (iso) el.textContent = fmtDateTime(iso);
   });
-  // Native confirm for destructive forms.
   document.querySelectorAll('form[data-confirm]').forEach((form) => {
     form.addEventListener('submit', (e) => { if (!confirm(form.dataset.confirm)) e.preventDefault(); });
   });
-  // Role selects submit on change (a <noscript> button covers no-JS).
   document.querySelectorAll('select[data-autosubmit]').forEach((sel) => sel.addEventListener('change', () => sel.form.submit()));
 }
 

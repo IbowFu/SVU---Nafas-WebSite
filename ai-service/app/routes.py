@@ -55,11 +55,10 @@ async def predict(request: Request, file: UploadFile = File(..., description="Ch
     rgb = await run_in_threadpool(decode_xray, data, s)
     try:
         pred = await run_in_threadpool(store.predict, rgb)
-    except Exception:  # noqa: BLE001
+    except Exception:
         log.exception("inference failed (request %s)", request.state.request_id)
         raise AppError(500, E.INFERENCE_FAILED, "Inference failed.") from None
 
-    # Additive: lesion localization. It can never change or fail the classifier result.
     localizer = getattr(request.app.state, "localizer", None)
     loc = await run_in_threadpool(localizer.localize, pred.positive, rgb) if localizer is not None else None
 
@@ -86,7 +85,7 @@ async def health(request: Request):
         status="ok" if store.ready else "degraded", model_loaded=store.ready,
         model_version=store.version if store.ready else None, service_version=SERVICE_VERSION,
         uptime_seconds=round(time.time() - request.app.state.started, 1),
-        detail=None if store.ready else "model not loaded",   # details stay in the server log
+        detail=None if store.ready else "model not loaded",
         detector=_detector_health(request),
     )
     return JSONResponse(body.model_dump(), status_code=200 if store.ready else 503)

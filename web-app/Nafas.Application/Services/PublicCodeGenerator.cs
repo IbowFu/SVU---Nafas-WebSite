@@ -2,7 +2,6 @@ using System.Security.Cryptography;
 
 namespace Nafas.Application.Services;
 
-/// <summary>Anonymous report ids like NF-7K2Q9 (no 0/O/1/I/L to avoid misreading).</summary>
 public static class PublicCodeGenerator
 {
     private const string Alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";

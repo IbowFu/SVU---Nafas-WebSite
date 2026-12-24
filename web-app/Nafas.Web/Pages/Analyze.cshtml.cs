@@ -27,8 +27,7 @@ public class AnalyzeModel : PageModel
 
     public int MaxMb => _upload.MaxFileMb;
 
-    /// <summary>Shown only on the no-JavaScript fallback path; the normal path returns JSON.</summary>
-    public string? ErrorMessage { get; private set; }
+        public string? ErrorMessage { get; private set; }
 
     public void OnGet() { }
 

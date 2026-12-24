@@ -1,9 +1,3 @@
-"""Grad-CAM for the sigmoid P(PNEUMONIA) output.
-
-The heatmap always explains the PNEUMONIA score: warm regions = areas that pushed the
-score up. For a NORMAL prediction it therefore shows where the model looked for evidence
-and did not find enough. This module is reused as-is by the FastAPI service.
-"""
 from __future__ import annotations
 
 import base64
@@ -15,7 +9,6 @@ import tensorflow as tf
 
 
 def load_rgb(src, size: int = 224) -> np.ndarray:
-    """Path or raw bytes -> RGB uint8 (size x size)."""
     if isinstance(src, (bytes, bytearray)):
         arr = cv2.imdecode(np.frombuffer(src, np.uint8), cv2.IMREAD_COLOR)
     else:
@@ -32,7 +25,6 @@ class GradCAM:
         self.grad_model = keras.Model(model.inputs, [model.get_layer(layer_name).output, model.output])
 
     def __call__(self, rgb: np.ndarray) -> tuple[float, np.ndarray]:
-        """rgb: uint8 HxWx3. Returns (P(PNEUMONIA), cam in [0,1] at feature-map resolution)."""
         x = tf.convert_to_tensor(rgb[None].astype("float32"))
         with tf.GradientTape() as tape:
             conv, preds = self.grad_model(x, training=False)

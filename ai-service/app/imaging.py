@@ -1,12 +1,3 @@
-"""Upload validation + decoding.
-
-Order matters (cheap checks first, never trust the client):
-  1. stream the body with a hard byte cap          -> 413
-  2. identify the REAL format from the bytes       -> 415   (extension / Content-Type are ignored)
-  3. check dimensions from the header only         -> 422   (before decoding, to stop decompression bombs)
-  4. decode with OpenCV                            -> 422
-  5. heuristic: X-rays are grayscale               -> 422   (configurable)
-"""
 from __future__ import annotations
 
 import io
@@ -36,7 +27,6 @@ async def read_limited(upload: UploadFile, max_bytes: int) -> bytes:
 
 
 def decode_xray(data: bytes, s: Settings) -> np.ndarray:
-    """Validate and decode to an RGB uint8 array at ORIGINAL resolution."""
     try:
         with Image.open(io.BytesIO(data)) as im:
             fmt, (w, h) = im.format, im.size

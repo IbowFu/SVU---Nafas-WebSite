@@ -28,7 +28,7 @@ flowchart LR
     I --> F[("مجلد الصور<br/>App_Data/storage")]
     subgraph A["ai-service  (FastAPI · Python 3.11)"]
         direction TB
-        V["تحقق من الملف"] --> M["DenseNet121 + Grad-CAM"]
+        V["تحقق من الملف"] --> M["DenseNet121 + Grad-CAM + YOLO11s"]
     end
     M -. "model_meta.json + nafas_model.keras" .- T["ml/ (التدريب والتقييم)"]
 ```
@@ -41,7 +41,7 @@ flowchart LR
                         ▼
                   ai-service (FastAPI)  ── POST /predict · GET /health · GET /model-info
                         ▼
-                  DenseNet121 + Grad-CAM  ◄── ml/artifacts  (نتاج التدريب)
+                  DenseNet121 + Grad-CAM + YOLO11s  ◄── ml/artifacts  (نتاج التدريب)
 ```
 
 **مسار رفع الصورة:** التحقق في C# (النوع الفعلي لا الامتداد، الأبعاد، فك الترميز) ← إعادة ترميز PNG بلا بيانات وصفية ← خدمة Python ← استلام `label` و`confidence` و`heatmap` ← حفظ الملفين على القرص والسجل في القاعدة ← صفحة النتيجة.
@@ -176,3 +176,21 @@ powershell -ExecutionPolicy Bypass -File .\run-tests.ps1        # أضف -SkipWe
 - **النشر:** [`RAILWAY_DEPLOY.md`](RAILWAY_DEPLOY.md) (الخدمات والمتغيرات والتحقق والتراجع)، و`web-app/Dockerfile` و`ai-service/deploy/`.
 
 قيود الكاشف: ثقته درجة تجريبية وليست احتمالاً سريرياً، وأسماء المناطق مستنتجة من موضع المربع على صورة أمامية قياسية. بيانات RSNA تعطي «عتامة رئوية» وليس نوع الالتهاب، ويلزم تحقق خارجي وإشراف طبي.
+
+
+## الإصدار 6.1.0
+
+- التصنيف: DenseNet121، والتفسير: Grad-CAM، وتحديد المواضع: YOLO11s عبر ONNX Runtime.
+- الواجهة: عرض صور النتيجة جنباً إلى جنب، وتصميم جديد لصفحة «عن المشروع»، وتحسين عرض الموبايل.
+
+## صاحب المشروع
+
+| البند | القيمة |
+|---|---|
+| الاسم | ابراهيم محمد اليازجي (Ibrahem Mohammed Al-Yazji) |
+| الجامعة | SVU - Syrian Virtual University |
+| الفرع | TIC |
+| المعرف الجامعي | Ibrahem_204215 |
+| الصف | C5 |
+| المقرر | TIC-SIS Final Project - IPI201 (مشروع تخرج) |
+| الدكتور المشرف | زهير علي احمد (Zuheir Ali Ahmad) |

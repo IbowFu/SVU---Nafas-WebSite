@@ -10,8 +10,7 @@ public class IndexModel : PageModel
 
     public IndexModel(IAiServiceClient ai) => _ai = ai;
 
-    /// <summary>Real held-out test metrics, shown only when the AI service is reachable (never invented).</summary>
-    public AiModelInfo? Info { get; private set; }
+        public AiModelInfo? Info { get; private set; }
 
     public async Task OnGetAsync(CancellationToken ct) => Info = await _ai.GetModelInfoAsync(ct);
 }

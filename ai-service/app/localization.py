@@ -1,10 +1,3 @@
-"""Lesion localization (YOLO, ONNX Runtime only) + classifier/detector fusion.
-
-Design rules (see nafas_upgrade_pack/INTEGRATION_GUIDE.md):
-  * additive only - the classifier verdict, threshold, Grad-CAM and error contract are never touched;
-  * a missing / broken detector never stops the service: localization.status == "detector_unavailable";
-  * no PyTorch: the detector is an exported .onnx file executed with onnxruntime.
-"""
 from __future__ import annotations
 
 import json
@@ -21,12 +14,12 @@ from .explain import prepare_display
 from .schemas import DetectorModelInfo
 from .settings import Settings
 
-try:  # onnxruntime / requests may be missing on an old dev machine: degrade instead of crashing the service
+try:
     from ai_modules.detector import PneumoniaDetector, render_localized_image_base64
     _IMPORT_ERROR: str | None = None
-except Exception as e:  # noqa: BLE001
-    PneumoniaDetector = None            # type: ignore[assignment,misc]
-    render_localized_image_base64 = None  # type: ignore[assignment]
+except Exception as e:
+    PneumoniaDetector = None
+    render_localized_image_base64 = None
     _IMPORT_ERROR = f"{type(e).__name__}: {e}"
 
 log = logging.getLogger("nafas.localization")
@@ -34,8 +27,8 @@ log = logging.getLogger("nafas.localization")
 
 @dataclass
 class LocalizationResult:
-    payload: dict                       # LocalizationPayload.model_dump()
-    image_base64: str | None = None     # JPEG with the boxes drawn (no data: prefix), only when boxes exist
+    payload: dict
+    image_base64: str | None = None
 
 
 class LocalizationService:
@@ -49,7 +42,6 @@ class LocalizationService:
     def available(self) -> bool:
         return bool(self.detector is not None and self.detector.is_available)
 
-    # ------------------------------------------------------------------ load
     def load(self) -> None:
         folder = self.s.models_path
         meta: dict = {}
@@ -77,9 +69,9 @@ class LocalizationService:
         onnx_path = folder / self.s.detector_filename
         detector = PneumoniaDetector(onnx_path, self.info.conf_threshold, self.info.iou_threshold)
         if detector.is_available:
-            try:   # warm-up + output-contract check on a blank frame: a wrong export degrades now, not per request
+            try:
                 detector.detect(np.zeros((640, 640, 3), np.uint8))
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 detector.is_available = False
                 self.error = f"{type(e).__name__}: {e}"
                 log.error("Detector failed its warm-up check: %s", self.error)
@@ -89,9 +81,7 @@ class LocalizationService:
         self.info.is_available = detector.is_available
         log.info("Detector %s (%s)", "ready" if detector.is_available else "unavailable", self.info.architecture or "n/a")
 
-    # --------------------------------------------------------------- predict
     def localize(self, classifier_positive: bool, rgb_full: np.ndarray) -> LocalizationResult:
-        """rgb_full: the decoded upload at original resolution, the same pixels the C# app stores and displays."""
         try:
             bgr = np.ascontiguousarray(cv2.cvtColor(rgb_full, cv2.COLOR_RGB2BGR))
             result = fuse_classifier_and_detector(
@@ -101,12 +91,12 @@ class LocalizationService:
             image_b64 = None
             if payload.status == "localized" and payload.detections and render_localized_image_base64 is not None:
                 try:
-                    shown = prepare_display(bgr, self.s.heatmap_max_side)   # boxes are ratios, so any size works
+                    shown = prepare_display(bgr, self.s.heatmap_max_side)
                     image_b64 = render_localized_image_base64(shown, result["detections"])
-                except Exception:  # noqa: BLE001
+                except Exception:
                     log.warning("Could not render the localized image; boxes are still returned")
             return LocalizationResult(payload.model_dump(), image_b64)
-        except Exception:  # noqa: BLE001 - never alter the classifier result because of localization
+        except Exception:
             log.exception("localization failed; preserving classifier result")
             fallback = LocalizationPayload(status="detector_unavailable", classifier_positive=bool(classifier_positive))
             return LocalizationResult(fallback.model_dump(), None)

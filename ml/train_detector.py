@@ -1,4 +1,3 @@
-"""Training environment only. Run from ml/."""
 import argparse
 import json
 import shutil

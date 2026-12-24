@@ -67,3 +67,8 @@ Docker/Railway: `deploy/Dockerfile.ai-service`, `deploy/railway.ai.json`, `deplo
 - One inference at a time (lock) for predictable latency; run several workers for more throughput.
 - No images are written to disk or logged; the C# app owns storage.
 - `app/explain.py` mirrors `ml/nafas_ml/gradcam.py`; keep them in sync if you change the algorithm.
+
+
+## الإصدار 6.1.0
+
+يعمل DenseNet121 مصنِّفاً مع Grad-CAM للتفسير، وكاشف YOLO11s (ONNX Runtime) لتحديد مواضع الالتهاب المحتملة.

@@ -1,5 +1,4 @@
-/* Lesion-localization viewer (frontend_widget/localization_overlay.css from the upgrade pack, recoloured with the site's
-   design tokens so it follows the dark/light theme) + the "detected foci" card. Loaded only on /Result for new records. */
+
 
 .nafas-widget { inline-size: 100%; font: inherit; line-height: 1.6; }
 .nafas-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 0 0.7rem; }
@@ -25,7 +24,7 @@
   color: #F2EDE4; background: rgb(7 11 20 / 0.92); font-size: var(--step--1); pointer-events: none;
 }
 
-/* the same display box as the comparison slider: tall X-rays never exceed 70% of the viewport height */
+
 .localize { padding: 1rem; }
 .localize-stage .nafas-frame > img:first-child { block-size: auto; max-block-size: 70svh; object-fit: contain; }
 

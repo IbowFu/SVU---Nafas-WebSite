@@ -20,7 +20,6 @@ class PredictResponse(BaseModel):
     model_version: str
     request_id: str
     disclaimer: str
-    # ---- additive fields (upgrade pack). Older clients simply ignore them. ----
     localization: LocalizationPayload | None = Field(
         default=None, description="Lesion boxes from the YOLO detector; boxes are fractions of the original image.")
     localized_image_base64: str | None = Field(
@@ -30,7 +29,6 @@ class PredictResponse(BaseModel):
 
 
 class DetectorModelInfo(DetectorHealthInfo):
-    """Detector card for /model-info: the health fields plus what detector_meta.json documents."""
     metrics: dict[str, float] | None = None
     dataset: str | None = None
     limitations: list[str] = []
@@ -44,7 +42,7 @@ class HealthResponse(BaseModel):
     service_version: str
     uptime_seconds: float
     detail: str | None = None
-    detector: DetectorHealthInfo | None = None      # additive; a missing detector never changes `status`
+    detector: DetectorHealthInfo | None = None
 
 
 class ModelInfoResponse(BaseModel):
@@ -61,7 +59,7 @@ class ModelInfoResponse(BaseModel):
     intended_population: str | None = None
     limitations: list[str] = []
     frameworks: dict[str, str] = {}
-    detector: DetectorModelInfo | None = None       # additive
+    detector: DetectorModelInfo | None = None
 
 
 class ErrorBody(BaseModel):

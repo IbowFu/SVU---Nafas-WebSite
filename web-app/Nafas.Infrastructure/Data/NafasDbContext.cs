@@ -34,14 +34,12 @@ public class NafasDbContext : IdentityDbContext<ApplicationUser>
             e.Property(a => a.HeatmapPath).HasMaxLength(260).IsRequired();
             e.Property(a => a.HeatmapContentType).HasMaxLength(32);
 
-            // Lesion localization: nullable, so every record created before the upgrade stays valid.
-            e.Property(a => a.LocalizationStatus).HasMaxLength(32);
+                        e.Property(a => a.LocalizationStatus).HasMaxLength(32);
             e.Property(a => a.LocalizationJson);
             e.Property(a => a.LocalizedPath).HasMaxLength(260);
             e.Property(a => a.DetectorVersion).HasMaxLength(64);
 
-            // Deleting a user removes their records (files are cleaned by the app on explicit delete).
-            e.HasOne<ApplicationUser>().WithMany().HasForeignKey(a => a.UserId).OnDelete(DeleteBehavior.Cascade);
+                        e.HasOne<ApplicationUser>().WithMany().HasForeignKey(a => a.UserId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

@@ -33,7 +33,7 @@
   <data name="how_1_title" xml:space="preserve"><value>ارفع الصورة</value></data>
   <data name="how_1_text" xml:space="preserve"><value>ملف JPEG أو PNG من جهازك. نتحقق من نوعه الفعلي ونزيل بياناته الوصفية (EXIF) قبل أي معالجة.</value></data>
   <data name="how_2_title" xml:space="preserve"><value>يقرؤها النموذج</value></data>
-  <data name="how_2_text" xml:space="preserve"><value>شبكة عصبية (DenseNet121) تحلّل الصورة وتخرج بمؤشر التهاب رئوي مع خريطة Grad-CAM.</value></data>
+  <data name="how_2_text" xml:space="preserve"><value>شبكة DenseNet121 تصنّف الصورة وتخرج بمؤشر التهاب رئوي، ثم يحدّد كاشف YOLO مواضع الالتهاب المحتملة.</value></data>
   <data name="how_3_title" xml:space="preserve"><value>اقرأ النتيجة بوضوح</value></data>
   <data name="how_3_text" xml:space="preserve"><value>قارن الصورة الأصلية بالخريطة الحرارية، ونزّل تقريراً PDF بالعربية أو الإنجليزية.</value></data>
   <data name="explain_eyebrow" xml:space="preserve"><value>الشفافية</value></data>
@@ -179,9 +179,9 @@
   <data name="about_mission_text" xml:space="preserve"><value>الالتهاب الرئوي من أبرز أسباب وفيات الأطفال دون الخامسة، وقراءة الأشعة تحتاج خبرة قد لا تتوافر في كل مكان. نَفَس لا يحلّ محل الطبيب؛ هو رأيٌ ثانٍ سريع ومفسَّر يلفت الانتباه إلى الصور التي تستحق نظرة أدق.</value></data>
   <data name="about_how_title" xml:space="preserve"><value>كيف يعمل؟</value></data>
   <data name="about_how_1" xml:space="preserve"><value>تُرفع الصورة وتُنظَّف: نتحقق من نوعها الفعلي ونزيل بياناتها الوصفية.</value></data>
-  <data name="about_how_2" xml:space="preserve"><value>تعبر شبكة DenseNet121 المدرَّبة بالتعلّم النقلي على صور أشعة الصدر.</value></data>
+  <data name="about_how_2" xml:space="preserve"><value>تعبر شبكة DenseNet121 لتصنيف الصورة، ويبحث كاشف YOLO11s عن مواضع الالتهاب ويحيطها بمربعات.</value></data>
   <data name="about_how_3" xml:space="preserve"><value>يخرج مؤشر التهاب رئوي، يُقارَن بحدّ قرار اختير ليُعظّم الاستدعاء.</value></data>
-  <data name="about_how_4" xml:space="preserve"><value>تُرسم خريطة Grad-CAM لتفسّر ما رآه النموذج، وتُحفظ النتيجة في سجلّك.</value></data>
+  <data name="about_how_4" xml:space="preserve"><value>تُرسم خريطة Grad-CAM ومربعات YOLO، وتُحفظ النتيجة في سجلّك.</value></data>
   <data name="about_limits_title" xml:space="preserve"><value>حدود ينبغي أن تعرفها</value></data>
   <data name="about_limit_1" xml:space="preserve"><value>دُرّب على صور أطفال من مركز واحد، فلا يُعتمد على أدائه مع البالغين.</value></data>
   <data name="about_limit_2" xml:space="preserve"><value>قد يخطئ: إنذارات كاذبة، والأخطر حالات فائتة.</value></data>
@@ -189,12 +189,6 @@
   <data name="about_limit_4" xml:space="preserve"><value>لا يغني عن الفحص السريري ولا عن رأي الطبيب المختص.</value></data>
   <data name="about_privacy_title" xml:space="preserve"><value>الخصوصية</value></data>
   <data name="about_privacy_text" xml:space="preserve"><value>لا نطلب ولا نخزّن أي بيانات تعريفية بالمريض. تُعاد ترميز كل صورة لحذف بياناتها الوصفية، ويرى كل مستخدم سجلّه وحده. حتى مدير النظام لا يتصفح صور الآخرين.</value></data>
-  <data name="about_brand_title" xml:space="preserve"><value>معنى الشعار</value></data>
-  <data name="about_brand_text" xml:space="preserve"><value>رئتان تتنفسان بالضوء: يمنى خضراء ويسرى حمراء. هي فكرة المشروع كلها: أداة تساعد الطبيب على التمييز بين ما هو سليم وما يستحق الانتباه، ثم تترك له القرار.</value></data>
-  <data name="about_brand_green" xml:space="preserve"><value>الرئة الخضراء المشعة: السليم والمطمئن.</value></data>
-  <data name="about_brand_red" xml:space="preserve"><value>الرئة الحمراء المشعة: ما يستحق المراجعة والانتباه.</value></data>
-  <data name="about_brand_steth" xml:space="preserve"><value>السماعة: الطبيب الذي يُصغي ويقرّر. النظام يساعده ولا يحلّ محلّه.</value></data>
-  <data name="about_brand_thread" xml:space="preserve"><value>الخيط: يصل اسم المشروع بالرئتين، ويرمز للربط بين الذكاء الاصطناعي والطبيب.</value></data>
   <data name="about_tech_title" xml:space="preserve"><value>التقنيات</value></data>
   <data name="login_title" xml:space="preserve"><value>تسجيل الدخول</value></data>
   <data name="login_lead" xml:space="preserve"><value>ادخل إلى حسابك لتحليل الصور ومراجعة سجلّك.</value></data>

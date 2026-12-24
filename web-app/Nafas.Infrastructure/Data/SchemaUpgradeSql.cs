@@ -4,17 +4,11 @@ public enum SqlDialect { Sqlite, Postgres, SqlServer }
 
 public sealed record NewColumn(string Name, string Sqlite, string Postgres, string SqlServer);
 
-/// <summary>
-/// SQL for the additive schema upgrade. The project uses EnsureCreated (no EF migrations), which never alters an
-/// existing table, so columns added after a database was created must be added explicitly. Every new column is
-/// NULLABLE with no default: existing rows stay valid and old code keeps working. Pure text: no EF/ADO dependency.
-/// </summary>
 public static class SchemaUpgradeSql
 {
     public const string Table = "Analyses";
 
-    /// <summary>Must mirror the property configuration in NafasDbContext (same lengths).</summary>
-    public static readonly IReadOnlyList<NewColumn> AnalysesColumns = new[]
+        public static readonly IReadOnlyList<NewColumn> AnalysesColumns = new[]
     {
         new NewColumn("LocalizationStatus", "TEXT", "character varying(32)", "nvarchar(32)"),
         new NewColumn("LocalizationJson", "TEXT", "text", "nvarchar(max)"),
@@ -31,8 +25,7 @@ public static class SchemaUpgradeSql
         return null;
     }
 
-    /// <summary>Single-column result set: the names of the existing columns of the table.</summary>
-    public static string ListColumnsSql(SqlDialect d) => d switch
+        public static string ListColumnsSql(SqlDialect d) => d switch
     {
         SqlDialect.Sqlite => $"SELECT name FROM pragma_table_info('{Table}')",
         SqlDialect.Postgres => $"SELECT column_name FROM information_schema.columns WHERE table_name = '{Table}' AND table_schema = current_schema()",
@@ -46,11 +39,9 @@ public static class SchemaUpgradeSql
         _ => $"ALTER TABLE [{Table}] ADD [{c.Name}] {c.SqlServer} NULL"
     };
 
-    /// <summary>Statements for the columns that are not there yet (empty when the schema is already current).</summary>
-    public static IReadOnlyList<string> MissingStatements(SqlDialect d, IEnumerable<string> existingColumns)
+        public static IReadOnlyList<string> MissingStatements(SqlDialect d, IEnumerable<string> existingColumns)
     {
         var have = new HashSet<string>(existingColumns, StringComparer.OrdinalIgnoreCase);
-        if (have.Count == 0) return Array.Empty<string>();        // table does not exist: EnsureCreated owns creation
-        return AnalysesColumns.Where(c => !have.Contains(c.Name)).Select(c => AddColumnSql(d, c)).ToList();
+        if (have.Count == 0) return Array.Empty<string>();                return AnalysesColumns.Where(c => !have.Contains(c.Name)).Select(c => AddColumnSql(d, c)).ToList();
     }
 }

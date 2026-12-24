@@ -11,56 +11,78 @@
     <p class="lead">@L["about_lead"]</p>
 </section>
 
-<section class="container prose">
-    <article class="glass prose-card brand-card" data-reveal>
-        <div class="brand-card-art"><partial name="_LogoLockup" model='"full"' /></div>
-        <h2>@L["about_brand_title"]</h2>
-        <p>@L["about_brand_text"]</p>
-        <ul class="brand-legend">
-            <li><span class="dot dot-green" aria-hidden="true"></span>@L["about_brand_green"]</li>
-            <li><span class="dot dot-red" aria-hidden="true"></span>@L["about_brand_red"]</li>
-            <li><span class="dot dot-silver" aria-hidden="true"></span>@L["about_brand_steth"]</li>
-            <li><span class="dot dot-thread" aria-hidden="true"></span>@L["about_brand_thread"]</li>
-        </ul>
+<section class="container about">
+    <article class="author">
+        <h2>@(UiFormat.IsArabic ? "ابراهيم محمد اليازجي" : "Ibrahem Mohammed Al-Yazji")</h2>
+        <p>@(UiFormat.IsArabic ? "Ibrahem Mohammed Al-Yazji" : "ابراهيم محمد اليازجي")</p>
+        <dl>
+            @foreach (var (label, value) in Model.Profile(UiFormat.IsArabic))
+            {
+                <div><dt>@label</dt><dd><bdi>@value</bdi></dd></div>
+            }
+        </dl>
     </article>
 
-    <article class="glass prose-card" data-reveal>
+    <article class="about-block" data-reveal>
         <h2>@L["about_mission_title"]</h2>
+        <div>
         <p>@L["about_mission_text"]</p>
+        </div>
     </article>
 
-    <article class="glass prose-card" data-reveal>
+    <article class="about-block" data-reveal>
         <h2>@L["about_how_title"]</h2>
+        <div>
         <ol class="flow">
             <li>@L["about_how_1"]</li>
             <li>@L["about_how_2"]</li>
             <li>@L["about_how_3"]</li>
             <li>@L["about_how_4"]</li>
         </ol>
+        </div>
     </article>
 
-    <article class="glass prose-card" data-reveal>
+    <article class="about-block" data-reveal>
         <h2>@L["about_limits_title"]</h2>
+        <div>
         <ul class="checks">
             <li>@L["about_limit_1"]</li>
             <li>@L["about_limit_2"]</li>
             <li>@L["about_limit_3"]</li>
             <li>@L["about_limit_4"]</li>
         </ul>
+        </div>
     </article>
 
-    <article class="glass prose-card" data-reveal>
+    <article class="about-block" data-reveal>
         <h2>@L["about_privacy_title"]</h2>
+        <div>
         <p>@L["about_privacy_text"]</p>
+        </div>
     </article>
 
-    <article class="glass prose-card" data-reveal>
+    <article class="about-block" data-reveal>
         <h2>@L["about_tech_title"]</h2>
+        <div>
         <ul class="tags" dir="ltr">
-            <li>DenseNet121</li><li>Grad-CAM</li><li>TensorFlow / Keras</li><li>FastAPI</li>
+            <li>DenseNet121</li><li>YOLO11s</li><li>ONNX Runtime</li><li>Grad-CAM</li><li>TensorFlow / Keras</li><li>FastAPI</li>
             <li>ASP.NET Core 8</li><li>Razor Pages</li><li>EF Core</li><li>ASP.NET Identity</li>
             <li>QuestPDF</li><li>GSAP</li><li>Three.js</li><li>Lenis</li>
         </ul>
+        </div>
+    </article>
+
+    <article class="about-block">
+        <h2>@(UiFormat.IsArabic ? "أهم الأكواد" : "Key code")</h2>
+        <div>
+            @foreach (var snippet in Model.Snippets)
+            {
+                <details class="code-item">
+                    <summary><bdi>@snippet.Title</bdi></summary>
+                    <pre><code>@snippet.Code</code></pre>
+                </details>
+            }
+        </div>
     </article>
 
     <partial name="_Disclaimer" />

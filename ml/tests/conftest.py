@@ -1,4 +1,3 @@
-"""Local (no Colab, no GPU, no Ultralytics) tests for the detector data pipeline and the deployment contracts."""
 import sys
 from pathlib import Path
 

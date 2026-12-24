@@ -33,7 +33,7 @@
   <data name="how_1_title" xml:space="preserve"><value>Upload the image</value></data>
   <data name="how_1_text" xml:space="preserve"><value>A JPEG or PNG from your device. We verify its real type and strip its metadata (EXIF) before any processing.</value></data>
   <data name="how_2_title" xml:space="preserve"><value>The model reads it</value></data>
-  <data name="how_2_text" xml:space="preserve"><value>A neural network (DenseNet121) analyses the image and returns a pneumonia indicator with a Grad-CAM map.</value></data>
+  <data name="how_2_text" xml:space="preserve"><value>DenseNet121 classifies the image and returns a pneumonia score, then a YOLO detector marks suspected regions.</value></data>
   <data name="how_3_title" xml:space="preserve"><value>Read the result clearly</value></data>
   <data name="how_3_text" xml:space="preserve"><value>Compare the original with the heat map and download a PDF report in Arabic or English.</value></data>
   <data name="explain_eyebrow" xml:space="preserve"><value>Transparency</value></data>
@@ -179,9 +179,9 @@
   <data name="about_mission_text" xml:space="preserve"><value>Pneumonia is among the leading causes of death in children under five, and reading X-rays takes expertise that is not available everywhere. Nafas does not replace the physician; it is a fast, explained second opinion that draws attention to images deserving a closer look.</value></data>
   <data name="about_how_title" xml:space="preserve"><value>How does it work?</value></data>
   <data name="about_how_1" xml:space="preserve"><value>The image is uploaded and cleaned: we verify its real type and strip its metadata.</value></data>
-  <data name="about_how_2" xml:space="preserve"><value>It passes through a DenseNet121 network trained with transfer learning on chest X-rays.</value></data>
+  <data name="about_how_2" xml:space="preserve"><value>DenseNet121 classifies the image, and a YOLO11s detector boxes suspected pneumonia regions.</value></data>
   <data name="about_how_3" xml:space="preserve"><value>A pneumonia indicator comes out and is compared with a decision threshold chosen to maximise recall.</value></data>
-  <data name="about_how_4" xml:space="preserve"><value>A Grad-CAM map explains what the model saw, and the result is saved in your history.</value></data>
+  <data name="about_how_4" xml:space="preserve"><value>A Grad-CAM map and YOLO boxes are drawn, and the result is saved to your history.</value></data>
   <data name="about_limits_title" xml:space="preserve"><value>Limits you should know</value></data>
   <data name="about_limit_1" xml:space="preserve"><value>Trained on children's images from one centre, so do not rely on it for adults.</value></data>
   <data name="about_limit_2" xml:space="preserve"><value>It can be wrong: false alarms and, more seriously, missed cases.</value></data>
@@ -189,12 +189,6 @@
   <data name="about_limit_4" xml:space="preserve"><value>It does not replace clinical examination or a specialist's opinion.</value></data>
   <data name="about_privacy_title" xml:space="preserve"><value>Privacy</value></data>
   <data name="about_privacy_text" xml:space="preserve"><value>We neither ask for nor store any patient-identifying data. Every image is re-encoded to remove its metadata, and each user sees only their own history. Even the administrator cannot browse other people's images.</value></data>
-  <data name="about_brand_title" xml:space="preserve"><value>What the logo means</value></data>
-  <data name="about_brand_text" xml:space="preserve"><value>Two lungs breathing light: a green right lung and a red left one. It is the whole idea of the project: a tool that helps the doctor tell what is healthy from what deserves attention, then leaves the decision to them.</value></data>
-  <data name="about_brand_green" xml:space="preserve"><value>The glowing green lung: healthy and reassuring.</value></data>
-  <data name="about_brand_red" xml:space="preserve"><value>The glowing red lung: what deserves review and attention.</value></data>
-  <data name="about_brand_steth" xml:space="preserve"><value>The stethoscope: the doctor who listens and decides. The system assists and never replaces.</value></data>
-  <data name="about_brand_thread" xml:space="preserve"><value>The thread: ties the project's name to the lungs, symbolising the link between artificial intelligence and the doctor.</value></data>
   <data name="about_tech_title" xml:space="preserve"><value>Technology</value></data>
   <data name="login_title" xml:space="preserve"><value>Sign in</value></data>
   <data name="login_lead" xml:space="preserve"><value>Sign in to analyse images and review your history.</value></data>

@@ -8,11 +8,6 @@ using Nafas.Infrastructure.Identity;
 
 namespace Nafas.Infrastructure.Data;
 
-/// <summary>
-/// Creates the schema (EnsureCreated works for SQLite, PostgreSQL and SQL Server on a fresh database),
-/// adds columns introduced later to existing databases (SchemaUpgrader, nullable only),
-/// the three roles, and optionally an admin account from configuration (Seed:Admin:*).
-/// </summary>
 public static class DbInitializer
 {
     public static async Task InitializeAsync(IServiceProvider services, CancellationToken ct = default)
@@ -24,8 +19,7 @@ public static class DbInitializer
 
         var db = sp.GetRequiredService<NafasDbContext>();
         await db.Database.EnsureCreatedAsync(ct);
-        await SchemaUpgrader.UpgradeAsync(db, log, ct);   // additive columns for databases created before the upgrade
-
+        await SchemaUpgrader.UpgradeAsync(db, log, ct);
         var roles = sp.GetRequiredService<RoleManager<IdentityRole>>();
         foreach (var role in AppRoles.All)
         {

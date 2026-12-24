@@ -40,3 +40,8 @@ untouched **test** set.
 - Training-only dependencies: `requirements-detector.txt` (Ultralytics/PyTorch stay out of `ai-service`).
 - Local tests without Colab/GPU: `cd ml && python -m pytest -q`, or `..\run-tests.ps1` for everything.
 
+
+
+## الإصدار 6.1.0
+
+يعمل DenseNet121 مصنِّفاً مع Grad-CAM للتفسير، وكاشف YOLO11s (ONNX Runtime) لتحديد مواضع الالتهاب المحتملة.

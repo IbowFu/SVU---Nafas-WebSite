@@ -12,10 +12,6 @@ using Polly.Timeout;
 
 namespace Nafas.Infrastructure.Ai;
 
-/// <summary>
-/// Typed HttpClient for the Python service. Timeout + retry live in the HttpClient pipeline
-/// (see DependencyInjection). The request body is a ByteArrayContent, so retries can re-send it.
-/// </summary>
 public sealed class AiServiceClient : IAiServiceClient
 {
     private const string ModelInfoCacheKey = "ai:model-info";
@@ -31,8 +27,7 @@ public sealed class AiServiceClient : IAiServiceClient
         _log = log;
     }
 
-    // ---------------------------------------------------------------- predict
-    public async Task<AiPredictionResult> PredictAsync(byte[] image, string fileName, CancellationToken ct = default)
+        public async Task<AiPredictionResult> PredictAsync(byte[] image, string fileName, CancellationToken ct = default)
     {
         using var content = new MultipartFormDataContent();
         var file = new ByteArrayContent(image);
@@ -46,8 +41,7 @@ public sealed class AiServiceClient : IAiServiceClient
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            throw; // the user left the page: not an AI failure
-        }
+            throw;         }
         catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or TimeoutRejectedException)
         {
             _log.LogError(ex, "AI service unreachable or timed out.");
@@ -80,11 +74,7 @@ public sealed class AiServiceClient : IAiServiceClient
         }
     }
 
-    /// <summary>
-    /// Lenient on purpose: localization is optional extra information. Anything unexpected (older AI service, unknown
-    /// status, malformed boxes) yields null / fewer boxes, and never fails the classification.
-    /// </summary>
-    internal static AiLocalization? MapLocalization(LocalizationDto? dto)
+                    internal static AiLocalization? MapLocalization(LocalizationDto? dto)
     {
         if (dto is null || !LocalizationStatuses.IsKnown(dto.Status)) return null;
 
@@ -96,8 +86,7 @@ public sealed class AiServiceClient : IAiServiceClient
                 var box = new AiDetection(d.X, d.Y, d.Width, d.Height, d.Confidence, d.RegionAr ?? string.Empty, d.RegionEn ?? string.Empty);
                 if (box.IsValid) boxes.Add(box);
             }
-            if (boxes.Count == 0) return null;               // "localized" without a usable box: treat as no information
-        }
+            if (boxes.Count == 0) return null;                       }
 
         return new AiLocalization(dto.Status, dto.ClassifierPositive, boxes, dto.SecondaryAttempted, dto.ReviewRequired, dto.Warning);
     }
@@ -112,13 +101,11 @@ public sealed class AiServiceClient : IAiServiceClient
         }
         catch (Exception ex) when (ex is JsonException or NotSupportedException)
         {
-            // body was not our error shape; fall through
-        }
+                    }
 
         _log.LogWarning("AI service returned {Status} ({Code}).", (int)response.StatusCode, code);
 
-        // 4xx validation problems are the user's to fix; auth/5xx/unknown mean the service is unusable.
-        var userFixable = (int)response.StatusCode is >= 400 and < 500
+                var userFixable = (int)response.StatusCode is >= 400 and < 500
                           && response.StatusCode != HttpStatusCode.Unauthorized
                           && code is not null
                           && AnalysisErrorCodes.All.Contains(code);
@@ -128,22 +115,19 @@ public sealed class AiServiceClient : IAiServiceClient
             : new AnalysisException(AnalysisErrorCodes.AiUnavailable, $"AI service returned {(int)response.StatusCode}.");
     }
 
-    // ------------------------------------------------------------- model info
-    public async Task<AiModelInfo?> GetModelInfoAsync(CancellationToken ct = default)
+        public async Task<AiModelInfo?> GetModelInfoAsync(CancellationToken ct = default)
     {
         return await _cache.GetOrCreateAsync(ModelInfoCacheKey, async entry =>
         {
             var info = await FetchModelInfoAsync(ct);
-            // Successful lookups are cached for a while; failures only briefly so recovery is quick.
-            entry.AbsoluteExpirationRelativeToNow = info is null ? TimeSpan.FromSeconds(20) : TimeSpan.FromMinutes(10);
+                        entry.AbsoluteExpirationRelativeToNow = info is null ? TimeSpan.FromSeconds(20) : TimeSpan.FromMinutes(10);
             return info;
         });
     }
 
     private async Task<AiModelInfo?> FetchModelInfoAsync(CancellationToken ct)
     {
-        // The landing page calls this, so it must never hang when the AI service is down.
-        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(TimeSpan.FromSeconds(4));
         try
         {
@@ -208,8 +192,7 @@ public sealed class AiServiceClient : IAiServiceClient
             ParseDetector(Obj(root, "detector")));
     }
 
-    /// <summary>The optional "detector" block of /model-info (absent on an older AI service => null).</summary>
-    internal static AiDetectorInfo? ParseDetector(JsonElement d)
+        internal static AiDetectorInfo? ParseDetector(JsonElement d)
     {
         if (d.ValueKind != JsonValueKind.Object) return null;
 
@@ -241,8 +224,7 @@ public sealed class AiServiceClient : IAiServiceClient
         e.ValueKind == JsonValueKind.Object && e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String
             ? v.GetString() : null;
 
-    // -------------------------------------------------------------------- DTOs
-    private sealed class PredictDto
+        private sealed class PredictDto
     {
         [JsonPropertyName("label")] public string Label { get; set; } = string.Empty;
         [JsonPropertyName("confidence")] public double Confidence { get; set; }
@@ -254,8 +236,7 @@ public sealed class AiServiceClient : IAiServiceClient
         [JsonPropertyName("inference_ms")] public double InferenceMs { get; set; }
         [JsonPropertyName("model_version")] public string? ModelVersion { get; set; }
 
-        // additive fields (absent from an older AI service)
-        [JsonPropertyName("localization")] public LocalizationDto? Localization { get; set; }
+                [JsonPropertyName("localization")] public LocalizationDto? Localization { get; set; }
         [JsonPropertyName("localized_image_base64")] public string? LocalizedImageBase64 { get; set; }
         [JsonPropertyName("detector_version")] public string? DetectorVersion { get; set; }
     }

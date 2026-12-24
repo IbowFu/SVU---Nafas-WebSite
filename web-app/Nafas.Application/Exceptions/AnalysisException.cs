@@ -1,6 +1,5 @@
 namespace Nafas.Application.Exceptions;
 
-/// <summary>Stable error codes. The web layer maps each to a localized message (resx key "err_{code}").</summary>
 public static class AnalysisErrorCodes
 {
     public const string EmptyFile = "empty_file";

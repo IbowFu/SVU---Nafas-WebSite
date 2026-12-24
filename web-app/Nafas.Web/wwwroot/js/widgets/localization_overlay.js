@@ -1,4 +1,4 @@
-/** ES module. Mount once on a loaded or pending plain img; call destroy before removal. */
+
 export function mountLocalization(image, { detections = [], gradCamUrl = '', lang = 'ar' } = {}) {
   if (!(image instanceof HTMLImageElement) || !image.parentNode) throw new TypeError('Expected mounted img');
   const ar = lang === 'ar';

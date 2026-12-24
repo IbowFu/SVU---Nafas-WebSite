@@ -29,7 +29,7 @@ def test_predict_png_and_jpeg(client):
         assert j["label"] in ("PNEUMONIA", "NORMAL") and 0 <= j["confidence"] <= 1
         assert j["inference_ms"] > 0 and j["disclaimer"] and j["request_id"]
         heat = cv2.imdecode(np.frombuffer(base64.b64decode(j["heatmap_base64"]), np.uint8), cv2.IMREAD_COLOR)
-        assert heat.shape[:2] == (300, 400)                      # original aspect ratio preserved
+        assert heat.shape[:2] == (300, 400)
 
 
 def test_extension_is_ignored_real_format_wins(client):
@@ -71,7 +71,7 @@ def test_api_key(artifacts):
     with make_client(artifacts, api_key="secret") as c:
         assert post(c, xray_bytes()).status_code == 401
         assert post(c, xray_bytes(), headers={"X-API-Key": "secret"}).status_code == 200
-        assert c.get("/health").status_code == 200            # health stays open for monitoring
+        assert c.get("/health").status_code == 200
 
 
 def test_degraded_when_model_missing(tmp_path):

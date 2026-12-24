@@ -31,7 +31,6 @@ function init(form) {
   const setError = (msg) => { errorBox.textContent = msg; errorBox.hidden = !msg; };
   const setStatus = (msg) => { statusText.textContent = msg; };
   const update = () => { submit.disabled = busy || !file || !confirmBox.checked; };
-  // FSI..PDI isolate Latin text so it cannot reorder the surrounding Arabic sentence.
   const isolate = (text) => `\u2068${text}\u2069`;
   const sizeText = (b) => (b < 1024 * 1024 ? `${fmtNumber(b / 1024)} KB` : `${fmtNumber(b / 1024 / 1024, 1)} MB`);
 
@@ -80,7 +79,6 @@ function init(form) {
     update();
   }
 
-  // ---- picking / dropping
   input.addEventListener('change', () => { if (input.files?.[0]) choose(input.files[0]); });
   ['dragenter', 'dragover'].forEach((ev) => frame.addEventListener(ev, (e) => { e.preventDefault(); if (!busy) frame.classList.add('is-over'); }));
   ['dragleave', 'dragend'].forEach((ev) => frame.addEventListener(ev, () => frame.classList.remove('is-over')));
@@ -90,13 +88,12 @@ function init(form) {
     if (busy) return;
     const f = e.dataTransfer?.files?.[0];
     if (!f) return;
-    try { const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; } catch { /* older browsers: we append the file manually on submit */ }
+    try { const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; } catch {  }
     choose(f);
   });
   reset.addEventListener('click', () => { if (!busy) clearFile(); });
   confirmBox.addEventListener('change', update);
 
-  // ---- submit
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (busy || !file) return;
@@ -107,7 +104,7 @@ function init(form) {
   function startPhases() {
     const steps = [['status_preparing', 0], ['status_analyzing', 1400], ['status_heatmap', 6500]];
     steps.forEach(([key, at]) => phaseTimers.push(setTimeout(() => setStatus(t(key)), at)));
-    setProgress(0.92, 16); // eases toward 92% while the server works; real completion jumps to 100%
+    setProgress(0.92, 16);
   }
   const stopPhases = () => { phaseTimers.forEach(clearTimeout); phaseTimers = []; };
 
@@ -122,8 +119,8 @@ function init(form) {
     gsap.set(bar, { scaleX: 0 });
     setStatus(t('status_uploading'));
 
-    const data = new FormData(form);          // includes the antiforgery token
-    data.set('file', file, file.name);        // explicit: works even if input.files could not be set
+    const data = new FormData(form);
+    data.set('file', file, file.name);
     data.set('confirm', 'true');
 
     const xhr = new XMLHttpRequest();
@@ -139,7 +136,7 @@ function init(form) {
       stopPhases();
       const body = xhr.response;
       if (xhr.status >= 200 && xhr.status < 300 && body?.ok && body.redirect) return succeed(body.redirect);
-      if (xhr.status >= 200 && xhr.status < 300 && !body) return fail(t('err_auth'));   // redirected to the login page
+      if (xhr.status >= 200 && xhr.status < 300 && !body) return fail(t('err_auth'));
       fail(body?.message || statusMessage(xhr.status));
     };
     xhr.onerror = () => { stopPhases(); fail(t('err_network')); };

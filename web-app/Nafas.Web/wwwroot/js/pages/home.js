@@ -4,10 +4,7 @@ import { isRtl } from '../core/i18n.js';
 const hero = document.querySelector('[data-hero]');
 const canvas = hero?.querySelector('[data-hero-canvas]');
 
-/**
- * three.js (≈136 KB gzipped) is fetched only here, after first paint and when idle.
- * If WebGL is missing, the user asked to save data, or anything fails, the static logo fallback is shown.
- */
+
 async function mountHero() {
   if (!hero || !canvas) return;
   const saveData = navigator.connection?.saveData === true;

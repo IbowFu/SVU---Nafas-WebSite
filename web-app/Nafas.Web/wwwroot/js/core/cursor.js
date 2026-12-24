@@ -1,6 +1,6 @@
 import { prefersReduced } from './motion.js';
 
-/** Custom cursor on desktop (fine pointer + hover) only. Native cursor stays on touch and in reduced-motion. */
+
 export function initCursor() {
   if (prefersReduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 

@@ -5,7 +5,6 @@ using Nafas.Application.Options;
 
 namespace Nafas.Infrastructure.Storage;
 
-/// <summary>Files live under {root}/{userId}/{yyyyMM}/{random}-{kind}{ext}. Paths are validated against traversal.</summary>
 public sealed class LocalImageStorage : IImageStorage
 {
     private static readonly HashSet<string> AllowedExtensions = new(StringComparer.OrdinalIgnoreCase) { ".png", ".jpg" };

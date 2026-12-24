@@ -12,7 +12,6 @@ from app.settings import Settings
 
 
 def _tiny_model():
-    """Same contract as the real model (raw 0-255 input, conv layer named like DenseNet's, sigmoid head)."""
     inp = keras.Input((224, 224, 3), name="image")
     x = layers.Rescaling(1 / 255.0)(inp)
     x = layers.Conv2D(8, 3, strides=8, activation="relu", name="conv5_block16_concat")(x)

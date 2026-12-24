@@ -22,8 +22,7 @@ public sealed class AnalysisRepository : IAnalysisRepository
     public Task<bool> PublicCodeExistsAsync(string code, CancellationToken ct = default) =>
         _db.Analyses.AnyAsync(a => a.PublicCode == code, ct);
 
-    /// <summary>Always scoped by user: a user can never load someone else's record.</summary>
-    public Task<AnalysisRecord?> GetForUserAsync(Guid id, string userId, CancellationToken ct = default) =>
+        public Task<AnalysisRecord?> GetForUserAsync(Guid id, string userId, CancellationToken ct = default) =>
         _db.Analyses.FirstOrDefaultAsync(a => a.Id == id && a.UserId == userId, ct);
 
     public async Task<PagedResult<AnalysisRecord>> QueryAsync(string userId, HistoryQuery query, CancellationToken ct = default)
@@ -86,8 +85,7 @@ public sealed class AnalysisRepository : IAnalysisRepository
         await _db.SaveChangesAsync(ct);
     }
 
-    /// <summary>One entry per day for the last 30 days (zeros included) so charts have no gaps.</summary>
-    private static IReadOnlyList<DailyCount> FillDays(IEnumerable<DateTime> timestamps, DateTime firstDay)
+        private static IReadOnlyList<DailyCount> FillDays(IEnumerable<DateTime> timestamps, DateTime firstDay)
     {
         var counts = timestamps
             .GroupBy(t => DateOnly.FromDateTime(t))

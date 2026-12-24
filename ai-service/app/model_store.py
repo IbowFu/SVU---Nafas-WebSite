@@ -1,4 +1,3 @@
-"""Loads the trained model once, warms it up, and serves thread-safe predictions."""
 from __future__ import annotations
 
 import json
@@ -20,13 +19,13 @@ log = logging.getLogger("nafas.model")
 @dataclass
 class Prediction:
     label: str
-    confidence: float            # probability of the PREDICTED class (raw model output)
+    confidence: float
     probability_pneumonia: float
     threshold: float
     borderline: bool
     heatmap_base64: str
-    inference_ms: float          # model forward + Grad-CAM only
-    positive: bool = False       # explicit classifier decision (p >= threshold); never derived from the label text
+    inference_ms: float
+    positive: bool = False
 
 
 class ModelStore:
@@ -36,7 +35,7 @@ class ModelStore:
         self.meta: dict = {}
         self.cam: GradCAM | None = None
         self.error: str | None = None
-        self._lock = threading.Lock()   # one inference at a time: predictable latency, thread-safe tape
+        self._lock = threading.Lock()
         self.input_size = 224
         self.threshold = 0.5
 
@@ -59,10 +58,10 @@ class ModelStore:
             self.input_size = int(self.model.input_shape[1])
             self.threshold = float(self.meta.get("threshold", 0.5))
             self.cam = GradCAM(self.model, self.meta.get("gradcam_layer", "conv5_block16_concat"))
-            self.cam(np.zeros((self.input_size, self.input_size, 3), np.uint8))   # warm-up: builds graphs
+            self.cam(np.zeros((self.input_size, self.input_size, 3), np.uint8))
             self.error = None
             log.info("Model ready: v%s, input=%d, threshold=%.3f", self.version, self.input_size, self.threshold)
-        except Exception as e:  # noqa: BLE001 - service must still start and report 'degraded'
+        except Exception as e:
             self.model, self.cam = None, None
             self.error = f"{type(e).__name__}: {e}"
             log.error("Model failed to load: %s", self.error)

@@ -9,10 +9,6 @@ using QuestPDF.Infrastructure;
 
 namespace Nafas.Infrastructure.Reports;
 
-/// <summary>
-/// One-page A4 report in Arabic (RTL) or English (LTR). IBM Plex Sans Arabic is embedded and
-/// covers both scripts. Numbers are wrapped in LRM so "92.4%" never gets reordered inside RTL text.
-/// </summary>
 public sealed class PdfReportService : IReportService
 {
     private const string Font = "IBM Plex Sans Arabic";
@@ -23,8 +19,7 @@ public sealed class PdfReportService : IReportService
     private const string AmberBg = "#FFF6E5";
     private const string Amber = "#B7791F";
 
-    // Brand logo (light-background lockup) embedded as a resource, one per language.
-    private static readonly byte[] LogoAr = LoadResource("nafas-logo-ar-compact-light.png");
+        private static readonly byte[] LogoAr = LoadResource("nafas-logo-ar-compact-light.png");
     private static readonly byte[] LogoEn = LoadResource("nafas-logo-en-compact-light.png");
 
     private static byte[] LoadResource(string name)
@@ -89,8 +84,7 @@ public sealed class PdfReportService : IReportService
         return document.GeneratePdf();
     }
 
-    // ------------------------------------------------------------------ parts
-    private static void ComposeHeader(IContainer c, ReportStrings s, ReportData d, byte[] logo)
+        private static void ComposeHeader(IContainer c, ReportStrings s, ReportData d, byte[] logo)
     {
         c.PaddingBottom(10).BorderBottom(1).BorderColor("#D6DAE0").Row(row =>
         {
@@ -112,8 +106,7 @@ public sealed class PdfReportService : IReportService
 
             col.Item().Text(s.Title).FontSize(16).Bold();
 
-            // Verdict panel
-            col.Item().Border(1.5f).BorderColor(accent).Background(pneumonia ? "#FDF0EE" : "#EAF7F5")
+                        col.Item().Border(1.5f).BorderColor(accent).Background(pneumonia ? "#FDF0EE" : "#EAF7F5")
                 .Padding(14).Column(v =>
                 {
                     v.Spacing(4);
@@ -123,8 +116,7 @@ public sealed class PdfReportService : IReportService
                         v.Item().Text(s.BorderlineNote).FontSize(10).FontColor(Amber).SemiBold();
                 });
 
-            // Key numbers
-            col.Item().Row(row =>
+                        col.Item().Row(row =>
             {
                 row.Spacing(8);
                 Stat(row.RelativeItem(), s.IndicatorLabel, Pct(d.PneumoniaProbability));
@@ -132,8 +124,7 @@ public sealed class PdfReportService : IReportService
                 Stat(row.RelativeItem(), s.ThresholdLabel, Pct(d.Threshold));
             });
 
-            // Metadata
-            col.Item().Column(m =>
+                        col.Item().Column(m =>
             {
                 m.Spacing(2);
                 Meta(m, s.ReportId, Ltr(d.PublicCode));
@@ -142,8 +133,7 @@ public sealed class PdfReportService : IReportService
                 Meta(m, s.InferenceTime, Ltr(d.InferenceMs.ToString(CultureInfo.InvariantCulture) + " ms"));
             });
 
-            // Images
-            col.Item().Row(row =>
+                        col.Item().Row(row =>
             {
                 row.Spacing(10);
                 ImageBox(row.RelativeItem(), s.OriginalImage, d.OriginalImage);
@@ -151,20 +141,17 @@ public sealed class PdfReportService : IReportService
             });
             col.Item().Text(s.HeatmapCaption).FontSize(8.5f).FontColor(Muted).Italic();
 
-            // Lesion localization (only for records that have it; older records render exactly as before)
-            if (HasLocalizationSection(d))
+                        if (HasLocalizationSection(d))
                 col.Item().ShowEntire().Element(x => ComposeFoci(x, s, d, rtl));
 
-            // Explanation
-            col.Item().Column(e =>
+                        col.Item().Column(e =>
             {
                 e.Spacing(3);
                 e.Item().Text(s.ExplainHeading).FontSize(12).Bold();
                 e.Item().Text(pneumonia ? s.ExplainPneumonia : s.ExplainNormal);
             });
 
-            // Mandatory disclaimer
-            col.Item().Border(1).BorderColor(Amber).Background(AmberBg).Padding(10).Column(x =>
+                        col.Item().Border(1).BorderColor(Amber).Background(AmberBg).Padding(10).Column(x =>
             {
                 x.Spacing(3);
                 x.Item().Text(s.Disclaimer).Bold().FontSize(11.5f);
@@ -248,8 +235,7 @@ public sealed class PdfReportService : IReportService
         });
     }
 
-    // ---------------------------------------------------------------- helpers
-    private static void Stat(IContainer c, string label, string value)
+        private static void Stat(IContainer c, string label, string value)
     {
         c.Border(1).BorderColor("#D6DAE0").Padding(8).Column(col =>
         {
@@ -280,6 +266,5 @@ public sealed class PdfReportService : IReportService
 
     private static string Pct(double v) => Ltr((v * 100).ToString("0.0", CultureInfo.InvariantCulture) + "%");
 
-    /// <summary>Wraps text in LEFT-TO-RIGHT MARKs so digits/Latin never reorder inside RTL text.</summary>
-    private static string Ltr(string s) => "\u200E" + s + "\u200E";
+        private static string Ltr(string s) => "\u200E" + s + "\u200E";
 }

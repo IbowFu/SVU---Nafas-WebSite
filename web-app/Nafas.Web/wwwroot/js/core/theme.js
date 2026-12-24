@@ -5,7 +5,7 @@ export function initTheme() {
     btn.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
       root.dataset.theme = next;
-      try { localStorage.setItem('nafas-theme', next); } catch { /* storage blocked */ }
+      try { localStorage.setItem('nafas-theme', next); } catch {  }
       if (meta) meta.setAttribute('content', next === 'light' ? '#F2EDE4' : '#070B14');
     });
   });

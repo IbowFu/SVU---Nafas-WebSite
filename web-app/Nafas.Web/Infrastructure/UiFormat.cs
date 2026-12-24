@@ -3,10 +3,6 @@ using Nafas.Domain.Enums;
 
 namespace Nafas.Web.Infrastructure;
 
-/// <summary>
-/// Formatting that is identical in Arabic and English: Western digits (0-9) everywhere, a "." decimal
-/// separator, and UTC timestamps. The browser re-renders timestamps in the viewer's local time.
-/// </summary>
 public static class UiFormat
 {
     public static string Percent(double fraction, int decimals = 1) =>

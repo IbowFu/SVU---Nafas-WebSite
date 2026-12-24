@@ -1,4 +1,4 @@
-# Opens two PowerShell windows: the AI service and the web app.
+
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-File", "`"$root\run-ai.ps1`""

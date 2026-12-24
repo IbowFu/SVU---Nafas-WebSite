@@ -1,4 +1,3 @@
-"""Evaluation: threshold chosen on VALIDATION (recall-first), metrics reported on TEST."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,16 +6,16 @@ import cv2
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from sklearn.metrics import (  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.metrics import (
     average_precision_score, confusion_matrix, f1_score, precision_recall_curve,
     precision_score, recall_score, roc_auc_score, roc_curve,
 )
 
-from .config import CLASS_NAMES  # noqa: E402
-from .data import make_dataset  # noqa: E402
-from .gradcam import GradCAM, load_rgb, overlay_heatmap  # noqa: E402
+from .config import CLASS_NAMES
+from .data import make_dataset
+from .gradcam import GradCAM, load_rgb, overlay_heatmap
 
 
 def predict_probs(model, df, batch_size=32) -> np.ndarray:
@@ -25,11 +24,10 @@ def predict_probs(model, df, batch_size=32) -> np.ndarray:
 
 
 def pick_threshold(y, p, target_recall: float = 0.97) -> tuple[float, str]:
-    """Highest specificity subject to recall >= target (fallback: Youden's J)."""
     fpr, tpr, thr = roc_curve(y, p)
     ok = np.where(tpr >= target_recall)[0]
     if len(ok):
-        i = ok[0]  # fpr is non-decreasing, so the first index has the lowest fpr
+        i = ok[0]
         policy = f"max specificity on validation subject to recall >= {target_recall:.2f}"
     else:
         i = int(np.argmax(tpr - fpr))
@@ -61,7 +59,6 @@ def full_metrics(y, p, thr: float) -> dict:
     }
 
 
-# ------------------------------------------------------------------ plots --
 def plot_confusion(cm, path: Path, title: str) -> None:
     cm = np.array(cm)
     fig, ax = plt.subplots(figsize=(4.6, 4.2), dpi=160)
@@ -140,7 +137,6 @@ def save_gradcam_gallery(model, df_test, probs, thr, layer_name, out_dir: Path, 
             cv2.imwrite(str(out_dir / f"{name}_{k}.png"), cv2.cvtColor(panel, cv2.COLOR_RGB2BGR))
 
 
-# ------------------------------------------------------------ orchestrator --
 def evaluate_and_report(model, df, out_dir: Path, cam_layer: str, target_recall=0.97, batch_size=32) -> dict:
     val, test = df[df.split == "val"], df[df.split == "test"]
     p_val, p_test = predict_probs(model, val, batch_size), predict_probs(model, test, batch_size)

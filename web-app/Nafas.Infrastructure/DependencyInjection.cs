@@ -25,9 +25,7 @@ public static class DependencyInjection
         services.Configure<AiServiceOptions>(config.GetSection(AiServiceOptions.Section));
         services.Configure<StorageOptions>(config.GetSection(StorageOptions.Section));
 
-        // ---- Database: SQLite by default; Database:Provider=SqlServer or Postgres to switch (Postgres is selected
-        //      automatically on Railway when DATABASE_URL exists, see DeploymentDefaults).
-        var provider = config["Database:Provider"] ?? "Sqlite";
+                        var provider = config["Database:Provider"] ?? "Sqlite";
         var connection = config.GetConnectionString("Default") ?? "Data Source=App_Data/nafas.db";
         services.AddDbContext<NafasDbContext>((sp, options) =>
         {
@@ -54,13 +52,11 @@ public static class DependencyInjection
         services.AddSingleton<IReportService, PdfReportService>();
         services.AddMemoryCache();
 
-        // ---- AI service: typed client + resilience pipeline (outer total timeout -> retry -> per-attempt timeout).
-        var ai = config.GetSection(AiServiceOptions.Section).Get<AiServiceOptions>() ?? new AiServiceOptions();
+                var ai = config.GetSection(AiServiceOptions.Section).Get<AiServiceOptions>() ?? new AiServiceOptions();
         services.AddHttpClient<IAiServiceClient, AiServiceClient>(client =>
             {
                 client.BaseAddress = new Uri(ai.BaseUrl.TrimEnd('/') + "/");
-                client.Timeout = Timeout.InfiniteTimeSpan; // the pipeline below owns all timeouts
-                if (!string.IsNullOrWhiteSpace(ai.ApiKey))
+                client.Timeout = Timeout.InfiniteTimeSpan;                 if (!string.IsNullOrWhiteSpace(ai.ApiKey))
                     client.DefaultRequestHeaders.Add("X-API-Key", ai.ApiKey);
             })
             .AddResilienceHandler("nafas-ai", builder =>
@@ -79,8 +75,7 @@ public static class DependencyInjection
         return services;
     }
 
-    /// <summary>Identity with Doctor/Student/Admin roles. The web project adds cookie and error-describer settings.</summary>
-    public static IdentityBuilder AddNafasIdentity(this IServiceCollection services)
+        public static IdentityBuilder AddNafasIdentity(this IServiceCollection services)
     {
         return services
             .AddIdentity<ApplicationUser, IdentityRole>(options =>

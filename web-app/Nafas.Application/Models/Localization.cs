@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace Nafas.Application.Models;
 
-/// <summary>Values of AnalysisRecord.LocalizationStatus (same strings as the AI service's localization.status).</summary>
 public static class LocalizationStatuses
 {
     public const string Localized = "localized";
@@ -15,12 +14,10 @@ public static class LocalizationStatuses
         status is Localized or DiffuseNoBox or Negative or DetectorUnavailable;
 }
 
-/// <summary>One box. Coordinates are FRACTIONS (0..1) of the original image, measured from its top-left corner.</summary>
 public sealed record AiDetection(
     double X, double Y, double Width, double Height, double Confidence, string RegionAr, string RegionEn)
 {
-    /// <summary>Same acceptance rules as the browser widget, so a malformed box is dropped everywhere.</summary>
-    public bool IsValid =>
+        public bool IsValid =>
         double.IsFinite(X) && double.IsFinite(Y) && double.IsFinite(Width) && double.IsFinite(Height) && double.IsFinite(Confidence)
         && X >= 0 && Y >= 0 && Width > 0 && Height > 0
         && X + Width <= 1.000001 && Y + Height <= 1.000001
@@ -38,7 +35,6 @@ public sealed record AiLocalization(
     public bool HasBoxes => Detections.Count > 0;
 }
 
-/// <summary>Detector card of /model-info. Experimental thresholds and metrics, not clinical performance indicators.</summary>
 public sealed record AiDetectorInfo(
     bool IsAvailable,
     string? Runtime,
@@ -52,10 +48,6 @@ public sealed record AiDetectorInfo(
     string? TrainedAt,
     IReadOnlyList<string> Limitations);
 
-/// <summary>
-/// Persistence + browser formats for localization. Stored JSON is camelCase and versioned implicitly by its fields;
-/// the browser widget wants the AI service's own snake_case box keys.
-/// </summary>
 public static class LocalizationJson
 {
     private static readonly JsonSerializerOptions Stored = new()
@@ -63,13 +55,11 @@ public static class LocalizationJson
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         PropertyNameCaseInsensitive = true,
-        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping   // keep Arabic readable in the DB
-    };
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping       };
 
     public static string Serialize(AiLocalization localization) => JsonSerializer.Serialize(localization, Stored);
 
-    /// <summary>Never throws: unreadable or unknown data simply means "no localization to show".</summary>
-    public static AiLocalization? TryParse(string? json)
+        public static AiLocalization? TryParse(string? json)
     {
         if (string.IsNullOrWhiteSpace(json)) return null;
         try
@@ -85,8 +75,7 @@ public static class LocalizationJson
         }
     }
 
-    /// <summary>JSON array for the widget: [{x,y,width,height,confidence,region_ar,region_en}, ...].</summary>
-    public static string ToWidgetJson(IEnumerable<AiDetection> detections) =>
+        public static string ToWidgetJson(IEnumerable<AiDetection> detections) =>
         JsonSerializer.Serialize(
             detections.Where(d => d.IsValid).Select(d => new Dictionary<string, object>
             {
